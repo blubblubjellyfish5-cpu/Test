@@ -558,7 +558,7 @@ body.chat-open .main-content{overflow:hidden;}
 .chat-msg,.chat-msg-wrap{min-width:0;max-width:100%;}
 .chat-bubble{max-width:min(72%,520px);min-width:0;background:#efefef;color:#000;border-radius:22px;padding:8px 14px;box-shadow:none;}
 [data-theme="dark"] .chat-bubble{background:#262626;color:#fff;}
-.chat-msg.own .chat-bubble{background:linear-gradient(135deg,#833ab4,#fd1d1d 55%,#fcb045);color:#fff;}
+.chat-msg.own .chat-bubble{background:linear-gradient(135deg,#a98fd6,#e8837a 55%,#f2bd85);color:#fff;}
 .chat-msg.last:not(.own) .chat-bubble{border-bottom-left-radius:22px;}
 .chat-msg.own.last .chat-bubble{border-bottom-right-radius:22px;}
 .chat-bubble .msg-author{display:none;}
@@ -594,6 +594,12 @@ body.chat-open .main-content{overflow:hidden;}
   .ig-back-btn{display:block;}
   .chat-container{flex:1;height:auto;min-height:0;border:none;border-radius:0;box-shadow:none;backdrop-filter:none;}
 }
+
+/* ===== Chat fills full available area (tablet/desktop) ===== */
+body.chat-open .main-content{max-width:none;padding:0;height:100dvh;display:flex;flex-direction:column;min-width:0;flex:1;}
+body.chat-open #page-chat.active{flex:1;min-height:0;height:100%;width:100%;}
+body.chat-open #page-chat .page-header{display:none;}
+body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-width:none;border:none;border-radius:0;box-shadow:none;backdrop-filter:none;}
 </style>
 </head>
 <body>
