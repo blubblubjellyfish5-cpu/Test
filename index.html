@@ -2769,7 +2769,11 @@ async function sendPhotoMessage(input) {
 
 // ---------- Shared chat wallpaper (same for both users) ----------
 const WALLPAPER_PATH = 'wallpaper/current.jpg';
-const WALLPAPER_SETTINGS_PATH = 'wallpaper/settings.json';
+// Plain text, not .json: the bucket may only allow certain MIME types and
+// application/json uploads were rejected ("settings save failed").
+const WALLPAPER_SETTINGS_PATH = 'wallpaper/settings.txt';
+const WALLPAPER_SETTINGS_LEGACY_PATH = 'wallpaper/settings.json';
+const WALLPAPER_SETTINGS_LS_KEY = 'diary-wallpaper-settings';
 const WALLPAPER_DEFAULTS = { blur: 0, opacity: 80 };
 let wallpaperObjectUrl = null;
 let wallpaperSig = null;
@@ -2778,6 +2782,7 @@ let wallpaperSettings = { ...WALLPAPER_DEFAULTS };
 let wallpaperSettingsSig = null;
 let wallpaperSaveTimer = null;
 let wallpaperLastLocalChange = 0;
+let wallpaperLocalOnlyToastShown = false;
 function wallpaperPublicUrl(path) {
   const { data } = sb.storage.from('chat-photos').getPublicUrl(path || WALLPAPER_PATH);
   return (data ? data.publicUrl : '') + '?t=' + Date.now();
@@ -2831,19 +2836,47 @@ function onWallpaperSlider(key, value) {
   wallpaperSaveTimer = setTimeout(saveWallpaperSettings, 800);
 }
 async function saveWallpaperSettings() {
+  const sig = JSON.stringify(wallpaperSettings);
   try {
-    const body = new Blob([JSON.stringify(wallpaperSettings)], { type: 'application/json' });
+    const body = new Blob([sig], { type: 'text/plain' });
+    // Remove first, then plain upload (no upsert): avoids update-policy and
+    // MIME restrictions that rejected the old settings.json upsert.
+    try { await sb.storage.from('chat-photos').remove([WALLPAPER_SETTINGS_PATH]); } catch(e) {}
     const { error } = await sb.storage.from('chat-photos')
-      .upload(WALLPAPER_SETTINGS_PATH, body, { contentType: 'application/json', upsert: true });
-    if (error) { toast('Wallpaper settings could not be saved. Please try again.', 'error'); return; }
-    wallpaperSettingsSig = JSON.stringify(wallpaperSettings);
-  } catch(e) { console.error(e); toast('Wallpaper settings could not be saved. Please try again.', 'error'); }
+      .upload(WALLPAPER_SETTINGS_PATH, body, { contentType: 'text/plain' });
+    if (error) throw error;
+    wallpaperSettingsSig = sig;
+    lsSet(WALLPAPER_SETTINGS_LS_KEY, sig);
+  } catch(e) {
+    // Bucket still refusing: keep settings on this device so blur/opacity
+    // survive reloads here; warn softly once, never spam on slider moves.
+    console.error(e);
+    lsSet(WALLPAPER_SETTINGS_LS_KEY, sig);
+    wallpaperSettingsSig = sig;
+    if (!wallpaperLocalOnlyToastShown) {
+      wallpaperLocalOnlyToastShown = true;
+      toast('Settings saved on this device only', '');
+    }
+  }
+}
+function parseWallpaperSettings(text) {
+  try { return clampWallpaperSettings(JSON.parse(text)); } catch(e) { return null; }
+}
+async function fetchWallpaperSettings(path) {
+  try {
+    const res = await fetch(wallpaperPublicUrl(path), { cache: 'no-store' });
+    if (!res.ok) return null;
+    return parseWallpaperSettings(await res.text());
+  } catch(e) { return null; }
 }
 async function refreshWallpaperSettings() {
   try {
-    const res = await fetch(wallpaperPublicUrl(WALLPAPER_SETTINGS_PATH), { cache: 'no-store' });
-    if (!res.ok) return; // no settings saved yet: keep defaults, no error
-    const remote = clampWallpaperSettings(await res.json());
+    // settings.txt first, then legacy settings.json, then this device,
+    // then defaults (wallpaperSettings already holds defaults initially).
+    let remote = await fetchWallpaperSettings(WALLPAPER_SETTINGS_PATH);
+    if (!remote) remote = await fetchWallpaperSettings(WALLPAPER_SETTINGS_LEGACY_PATH);
+    if (!remote) remote = parseWallpaperSettings(ls(WALLPAPER_SETTINGS_LS_KEY) || '');
+    if (!remote) return; // nothing saved anywhere: keep defaults, no error
     const sig = JSON.stringify(remote);
     if (sig === wallpaperSettingsSig) return;
     // Don't fight the user mid-drag or just after a local change
@@ -2852,7 +2885,7 @@ async function refreshWallpaperSettings() {
     wallpaperSettingsSig = sig;
     syncWallpaperSliders();
     applyWallpaperStyle();
-  } catch(e) { /* network hiccup or bad JSON: keep current settings */ }
+  } catch(e) { /* network hiccup or bad data: keep current settings */ }
 }
 async function refreshWallpaper(force) {
   try {
@@ -2902,7 +2935,7 @@ async function changeChatWallpaper(input) {
 async function removeChatWallpaper() {
   document.getElementById('wallpaper-menu')?.classList.remove('open');
   try {
-    // settings.json is kept on purpose, so the next wallpaper keeps blur/opacity
+    // settings are kept on purpose, so the next wallpaper keeps blur/opacity
     const { error } = await sb.storage.from('chat-photos').remove([WALLPAPER_PATH]);
     if (error) { toast('Wallpaper could not be removed. Please try again.', 'error'); return; }
     clearWallpaper();
