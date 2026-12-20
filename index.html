@@ -604,7 +604,7 @@ body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-wi
 
 /* ===== Shared chat wallpaper ===== */
 .ig-profile{display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
-.wallpaper-menu{display:none;position:absolute;top:64px;left:16px;z-index:700;background:#fff;border:1px solid #dbdbdb;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.22);overflow:hidden;min-width:230px;}
+.wallpaper-menu{display:none;position:absolute;top:64px;left:16px;z-index:700;background:#fff;border:1px solid #dbdbdb;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.22);overflow:hidden;width:min(280px,calc(100vw - 32px));}
 [data-theme="dark"] .wallpaper-menu{background:#1c1c1c;border-color:#363636;}
 .wallpaper-menu.open{display:block;animation:reactionPop .15s ease-out;}
 .wallpaper-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:14px 18px;font-size:14.5px;font-family:inherit;color:#000;cursor:pointer;}
@@ -612,8 +612,18 @@ body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-wi
 .wallpaper-menu button:hover{background:rgba(128,128,128,.14);}
 .wallpaper-menu button + button{border-top:1px solid rgba(128,128,128,.25);}
 .wallpaper-menu .wallpaper-remove{color:#ed4956;}
-.chat-messages.has-wallpaper{background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important;}
+.chat-messages.has-wallpaper{background:transparent !important;}
 .chat-messages.has-wallpaper .chat-date-divider span{text-shadow:0 1px 6px rgba(0,0,0,.55);}
+/* Wallpaper sits on its own layer so blur/opacity don't affect messages */
+.chat-wallpaper-layer{position:absolute;inset:0;z-index:0;pointer-events:none;background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.05);display:none;}
+.chat-wallpaper-layer.on{display:block;}
+.chat-container>.ig-chat-header,.chat-container>.chat-select-bar,.chat-container>.chat-messages,.chat-container>.reply-preview,.chat-container>.chat-input-wrap{position:relative;z-index:1;}
+.wallpaper-slider-row{padding:12px 18px 4px;border-top:1px solid rgba(128,128,128,.25);}
+.wallpaper-slider-row label{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-family:inherit;color:#000;margin-bottom:6px;}
+[data-theme="dark"] .wallpaper-slider-row label{color:#fff;}
+.wallpaper-slider-row label span{font-size:12.5px;opacity:.65;font-variant-numeric:tabular-nums;}
+.wallpaper-slider-row input[type="range"]{width:100%;margin:0 0 8px;accent-color:#ed4956;cursor:pointer;}
+.wallpaper-slider-row + .wallpaper-remove{border-top:1px solid rgba(128,128,128,.25);}
 </style>
 </head>
 <body>
@@ -772,6 +782,7 @@ body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-wi
           </div>
         </div>
         <div class="card chat-container" style="padding:0;position:relative;">
+          <div class="chat-wallpaper-layer" id="chat-wallpaper-layer"></div>
           <div class="ig-chat-header">
             <button class="ig-back-btn" onclick="showPage('home')" aria-label="Back">‹</button>
             <div class="ig-profile" id="ig-profile" onclick="toggleWallpaperMenu(event)" title="Chat options">
@@ -782,6 +793,14 @@ body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-wi
           </div>
           <div class="wallpaper-menu" id="wallpaper-menu">
             <button onclick="document.getElementById('wallpaper-menu').classList.remove('open');document.getElementById('chat-wallpaper-input').click()">Change chat wallpaper</button>
+            <div class="wallpaper-slider-row">
+              <label for="wallpaper-blur">Wallpaper blur <span id="wallpaper-blur-value">0 px</span></label>
+              <input type="range" id="wallpaper-blur" min="0" max="20" step="1" value="0" oninput="onWallpaperSlider('blur', this.value)">
+            </div>
+            <div class="wallpaper-slider-row">
+              <label for="wallpaper-opacity">Wallpaper opacity <span id="wallpaper-opacity-value">80%</span></label>
+              <input type="range" id="wallpaper-opacity" min="10" max="100" step="1" value="80" oninput="onWallpaperSlider('opacity', this.value)">
+            </div>
             <button class="wallpaper-remove" onclick="removeChatWallpaper()">Remove wallpaper</button>
           </div>
           <input type="file" id="chat-wallpaper-input" accept="image/*" style="display:none" onchange="changeChatWallpaper(this)"/>
@@ -2750,26 +2769,90 @@ async function sendPhotoMessage(input) {
 
 // ---------- Shared chat wallpaper (same for both users) ----------
 const WALLPAPER_PATH = 'wallpaper/current.jpg';
+const WALLPAPER_SETTINGS_PATH = 'wallpaper/settings.json';
+const WALLPAPER_DEFAULTS = { blur: 0, opacity: 80 };
 let wallpaperObjectUrl = null;
 let wallpaperSig = null;
 let wallpaperPollTimer = null;
-function wallpaperPublicUrl() {
-  const { data } = sb.storage.from('chat-photos').getPublicUrl(WALLPAPER_PATH);
+let wallpaperSettings = { ...WALLPAPER_DEFAULTS };
+let wallpaperSettingsSig = null;
+let wallpaperSaveTimer = null;
+let wallpaperLastLocalChange = 0;
+function wallpaperPublicUrl(path) {
+  const { data } = sb.storage.from('chat-photos').getPublicUrl(path || WALLPAPER_PATH);
   return (data ? data.publicUrl : '') + '?t=' + Date.now();
 }
+function clampWallpaperSettings(raw) {
+  const blur = Math.min(20, Math.max(0, Number(raw && raw.blur) || 0));
+  let opacity = raw ? Number(raw.opacity) : NaN;
+  if (!isFinite(opacity)) opacity = WALLPAPER_DEFAULTS.opacity;
+  opacity = Math.min(100, Math.max(10, opacity));
+  return { blur: Math.round(blur), opacity: Math.round(opacity) };
+}
+function applyWallpaperStyle() {
+  const layer = document.getElementById('chat-wallpaper-layer');
+  if (!layer) return;
+  layer.style.filter = wallpaperSettings.blur > 0 ? 'blur(' + wallpaperSettings.blur + 'px)' : '';
+  layer.style.opacity = String(wallpaperSettings.opacity / 100);
+}
+function syncWallpaperSliders() {
+  const blur = document.getElementById('wallpaper-blur');
+  const opacity = document.getElementById('wallpaper-opacity');
+  const blurVal = document.getElementById('wallpaper-blur-value');
+  const opacityVal = document.getElementById('wallpaper-opacity-value');
+  if (blur) blur.value = wallpaperSettings.blur;
+  if (opacity) opacity.value = wallpaperSettings.opacity;
+  if (blurVal) blurVal.textContent = wallpaperSettings.blur + ' px';
+  if (opacityVal) opacityVal.textContent = wallpaperSettings.opacity + '%';
+}
 function applyWallpaper(url) {
+  const layer = document.getElementById('chat-wallpaper-layer');
   const el = document.getElementById('chat-messages');
-  if (!el) return;
-  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const overlay = dark ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.25)';
-  el.style.backgroundImage = 'linear-gradient(' + overlay + ',' + overlay + '), url("' + url + '")';
+  if (!layer || !el) return;
+  layer.style.backgroundImage = 'url("' + url + '")';
+  layer.classList.add('on');
   el.classList.add('has-wallpaper');
+  applyWallpaperStyle();
 }
 function clearWallpaper() {
+  const layer = document.getElementById('chat-wallpaper-layer');
   const el = document.getElementById('chat-messages');
-  if (el) { el.style.backgroundImage = ''; el.classList.remove('has-wallpaper'); }
+  if (layer) { layer.style.backgroundImage = ''; layer.classList.remove('on'); }
+  if (el) el.classList.remove('has-wallpaper');
   if (wallpaperObjectUrl) { URL.revokeObjectURL(wallpaperObjectUrl); wallpaperObjectUrl = null; }
   wallpaperSig = null;
+}
+function onWallpaperSlider(key, value) {
+  wallpaperSettings = clampWallpaperSettings({ ...wallpaperSettings, [key]: Number(value) });
+  wallpaperLastLocalChange = Date.now();
+  syncWallpaperSliders();
+  applyWallpaperStyle();
+  clearTimeout(wallpaperSaveTimer);
+  wallpaperSaveTimer = setTimeout(saveWallpaperSettings, 800);
+}
+async function saveWallpaperSettings() {
+  try {
+    const body = new Blob([JSON.stringify(wallpaperSettings)], { type: 'application/json' });
+    const { error } = await sb.storage.from('chat-photos')
+      .upload(WALLPAPER_SETTINGS_PATH, body, { contentType: 'application/json', upsert: true });
+    if (error) { toast('Wallpaper settings could not be saved. Please try again.', 'error'); return; }
+    wallpaperSettingsSig = JSON.stringify(wallpaperSettings);
+  } catch(e) { console.error(e); toast('Wallpaper settings could not be saved. Please try again.', 'error'); }
+}
+async function refreshWallpaperSettings() {
+  try {
+    const res = await fetch(wallpaperPublicUrl(WALLPAPER_SETTINGS_PATH), { cache: 'no-store' });
+    if (!res.ok) return; // no settings saved yet: keep defaults, no error
+    const remote = clampWallpaperSettings(await res.json());
+    const sig = JSON.stringify(remote);
+    if (sig === wallpaperSettingsSig) return;
+    // Don't fight the user mid-drag or just after a local change
+    if (Date.now() - wallpaperLastLocalChange < 5000) return;
+    wallpaperSettings = remote;
+    wallpaperSettingsSig = sig;
+    syncWallpaperSliders();
+    applyWallpaperStyle();
+  } catch(e) { /* network hiccup or bad JSON: keep current settings */ }
 }
 async function refreshWallpaper(force) {
   try {
@@ -2786,8 +2869,9 @@ async function refreshWallpaper(force) {
 }
 function startWallpaperPolling() {
   refreshWallpaper(false);
+  refreshWallpaperSettings();
   if (wallpaperPollTimer) return;
-  wallpaperPollTimer = setInterval(() => refreshWallpaper(false), 30000);
+  wallpaperPollTimer = setInterval(() => { refreshWallpaper(false); refreshWallpaperSettings(); }, 30000);
 }
 function toggleWallpaperMenu(event) {
   if (event) event.stopPropagation();
@@ -2797,8 +2881,8 @@ document.addEventListener('click', (e) => {
   const menu = document.getElementById('wallpaper-menu');
   if (menu && menu.classList.contains('open') && !menu.contains(e.target)) menu.classList.remove('open');
 });
-// Re-apply overlay shade when light/dark theme changes
-new MutationObserver(() => { if (wallpaperObjectUrl) applyWallpaper(wallpaperObjectUrl); })
+// Opacity blends over the card background, so light/dark just works; re-apply style on theme change for safety
+new MutationObserver(() => applyWallpaperStyle())
   .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 async function changeChatWallpaper(input) {
   const file = input.files && input.files[0];
@@ -2818,6 +2902,7 @@ async function changeChatWallpaper(input) {
 async function removeChatWallpaper() {
   document.getElementById('wallpaper-menu')?.classList.remove('open');
   try {
+    // settings.json is kept on purpose, so the next wallpaper keeps blur/opacity
     const { error } = await sb.storage.from('chat-photos').remove([WALLPAPER_PATH]);
     if (error) { toast('Wallpaper could not be removed. Please try again.', 'error'); return; }
     clearWallpaper();
