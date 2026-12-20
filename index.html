@@ -581,7 +581,7 @@ body.chat-open .main-content{overflow:hidden;}
 .reply-preview{flex-shrink:0;}
 .reaction-bar{position:fixed;z-index:9996;display:none;gap:2px;background:#fff;border:1px solid #dbdbdb;border-radius:99px;padding:6px 10px;box-shadow:0 8px 30px rgba(0,0,0,.18);}
 [data-theme="dark"] .reaction-bar{background:#262626;border-color:#363636;}
-.reaction-bar.open{display:flex;animation:reactionPop .15s ease-out;}
+.reaction-bar.open{display:flex;flex-wrap:wrap;justify-content:center;max-width:92vw;animation:reactionPop .15s ease-out;}
 @keyframes reactionPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .reaction-bar button{background:none;border:none;font-size:26px;cursor:pointer;padding:2px 4px;border-radius:50%;line-height:1;}
 .reaction-bar button:hover{transform:scale(1.25);}
@@ -2740,7 +2740,7 @@ async function setReaction(msgId, emoji) {
   renderChat();
 }
 async function toggleReaction(msgId) { openReactionBar(msgId); }
-const REACTION_EMOJIS = ['❤️','😂','😮','😢','😏','😁','👍'];
+const REACTION_EMOJIS = ['❤️','😂','🙃','🙄','😢','😏','😁','👀','🌝','🌚','🫩','🙂','🫣'];
 let reactionTargetId = null;
 function openReactionBar(msgId, anchorEl) {
   const m = allChat.find(x => String(x.id) === String(msgId));
