@@ -634,7 +634,7 @@ body.sidebar-hidden .main-content{max-width:none;}
 #sidebar-hover-strip{position:fixed;top:0;left:0;width:12px;height:100dvh;z-index:890;display:none;}
 #sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:850;display:none;}
 @media(min-width:769px){
-  #sidebar-hover-strip{display:block;}
+  #sidebar-hover-strip{display:none;}
   body.sidebar-hidden .sidebar{margin-left:-220px;}
   body.sidebar-hidden .ig-chat-header{padding-left:64px;}
   body.sidebar-hidden .page-header{padding-left:52px;}
@@ -3185,12 +3185,14 @@ function closeSidebarDrawer(){ document.body.classList.remove('sidebar-open'); }
   const sidebar = document.querySelector('.sidebar');
   const strip = document.getElementById('sidebar-hover-strip');
   if (!sidebar) return;
-  sidebar.addEventListener('mouseenter', showSidebar);
   sidebar.addEventListener('mouseleave', () => scheduleSidebarHide(1500));
-  if (strip) strip.addEventListener('mouseenter', () => { showSidebar(); scheduleSidebarHide(2500); });
-  sidebar.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', closeSidebarDrawer));
+  sidebar.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => {
+    closeSidebarDrawer();
+    clearTimeout(sidebarHideTimer);
+    document.body.classList.add('sidebar-hidden');
+  }));
   window.addEventListener('resize', () => { if (isMobileSidebar()) closeSidebarDrawer(); });
-  // Panel stays hidden by default; hover strip or ☰ brings it back.
+  // Panel stays hidden by default; only the ☰ button brings it back. Cursor hover never opens it.
 })();
 </script>
 
