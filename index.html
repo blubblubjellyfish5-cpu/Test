@@ -625,26 +625,19 @@ body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-wi
 .wallpaper-slider-row input[type="range"]{width:100%;margin:0 0 8px;accent-color:#ed4956;cursor:pointer;}
 .wallpaper-slider-row + .wallpaper-remove{border-top:1px solid rgba(128,128,128,.25);}
 
-/* ===== Auto-hide sidebar (full-screen content) ===== */
-.sidebar{flex-shrink:0;transition:margin-left .25s ease,transform .25s ease;}
+/* ===== Sidebar overlay drawer (content always full width) ===== */
+.sidebar{position:fixed;top:0;left:0;z-index:860;height:100dvh;width:220px;transform:translateX(0);transition:transform .25s ease;box-shadow:8px 0 32px rgba(0,0,0,.35);}
+body.sidebar-hidden .sidebar{transform:translateX(-105%);}
 .sidebar-logo{padding-left:64px;}
-body.sidebar-hidden .main-content{max-width:none;}
+.main-content{max-width:none;width:100%;}
+.page-header{padding-left:52px;}
+.ig-chat-header{padding-left:64px;}
 #sidebar-toggle{display:flex;position:fixed;top:12px;left:12px;z-index:900;width:40px;height:40px;border-radius:12px;border:1px solid var(--card-border);background:var(--card);color:var(--text);font-size:19px;line-height:1;cursor:pointer;box-shadow:var(--shadow);align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
-
-#sidebar-hover-strip{position:fixed;top:0;left:0;width:12px;height:100dvh;z-index:890;display:none;}
+#sidebar-hover-strip{display:none;}
 #sidebar-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:850;display:none;}
-@media(min-width:769px){
-  #sidebar-hover-strip{display:none;}
-  body.sidebar-hidden .sidebar{margin-left:-220px;}
-  body.sidebar-hidden .ig-chat-header{padding-left:64px;}
-  body.sidebar-hidden .page-header{padding-left:52px;}
-}
+body:not(.sidebar-hidden) #sidebar-backdrop{display:block;}
 @media(max-width:768px){
-  .sidebar{display:flex;position:fixed;top:0;left:0;z-index:860;width:min(260px,82vw);transform:translateX(-105%);box-shadow:8px 0 32px rgba(0,0,0,.35);}
-  body.sidebar-open .sidebar{transform:translateX(0);}
-  body.sidebar-open #sidebar-backdrop{display:block;}
-  .ig-chat-header{padding-left:64px;}
-  .page-header{padding-left:52px;}
+  .sidebar{display:flex;width:min(260px,82vw);}
 }
 
 /* ===== Chat true full screen ===== */
@@ -652,11 +645,6 @@ body.chat-open .app-shell{width:100%;height:100dvh;min-height:0;}
 body.chat-open .main-content{margin:0;width:100%;}
 body.chat-open #page-chat.active{margin:0;padding:0;}
 body.chat-open .chat-container{margin:0;}
-@media(min-width:769px){
-  /* Sidebar overlays the chat instead of pushing it, so chat stays 100% wide */
-  body.chat-open .sidebar{position:fixed;top:0;left:0;z-index:860;height:100dvh;transform:translateX(0);box-shadow:8px 0 32px rgba(0,0,0,.35);}
-  body.chat-open.sidebar-hidden .sidebar{margin-left:0;transform:translateX(-105%);}
-}
 </style>
 </head>
 <body class="sidebar-hidden">
@@ -3160,39 +3148,32 @@ function resetCallUI(state) {
 }
 
 
-// ---------- Auto-hide sidebar ----------
+// ---------- Sidebar overlay drawer ----------
 let sidebarHideTimer = null;
-function isMobileSidebar(){ return window.innerWidth <= 768; }
+function hideSidebar(){
+  clearTimeout(sidebarHideTimer);
+  document.body.classList.add('sidebar-hidden');
+  document.body.classList.remove('sidebar-open');
+}
 function scheduleSidebarHide(ms){
   clearTimeout(sidebarHideTimer);
-  if (isMobileSidebar()) return;
-  sidebarHideTimer = setTimeout(() => document.body.classList.add('sidebar-hidden'), ms == null ? 1500 : ms);
+  sidebarHideTimer = setTimeout(hideSidebar, ms == null ? 1500 : ms);
 }
 function showSidebar(){
   clearTimeout(sidebarHideTimer);
   document.body.classList.remove('sidebar-hidden');
 }
 function toggleSidebar(){
-  if (isMobileSidebar()){
-    document.body.classList.toggle('sidebar-open');
-    return;
-  }
   if (document.body.classList.contains('sidebar-hidden')) showSidebar();
-  else { clearTimeout(sidebarHideTimer); document.body.classList.add('sidebar-hidden'); }
+  else hideSidebar();
 }
-function closeSidebarDrawer(){ document.body.classList.remove('sidebar-open'); }
-(function initSidebarAutoHide(){
+function closeSidebarDrawer(){ hideSidebar(); }
+(function initSidebarDrawer(){
   const sidebar = document.querySelector('.sidebar');
-  const strip = document.getElementById('sidebar-hover-strip');
   if (!sidebar) return;
   sidebar.addEventListener('mouseleave', () => scheduleSidebarHide(1500));
-  sidebar.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', () => {
-    closeSidebarDrawer();
-    clearTimeout(sidebarHideTimer);
-    document.body.classList.add('sidebar-hidden');
-  }));
-  window.addEventListener('resize', () => { if (isMobileSidebar()) closeSidebarDrawer(); });
-  // Panel stays hidden by default; only the ☰ button brings it back. Cursor hover never opens it.
+  sidebar.querySelectorAll('.nav-item').forEach(n => n.addEventListener('click', hideSidebar));
+  // Panel hidden by default; only the menu button opens it. Cursor hover never opens it.
 })();
 </script>
 
