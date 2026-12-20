@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Digital Diary — Tulip Vibe 🌷</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
@@ -601,265 +601,19 @@ body.chat-open #page-chat.active{flex:1;min-height:0;height:100%;width:100%;}
 body.chat-open #page-chat .page-header{display:none;}
 body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-width:none;border:none;border-radius:0;box-shadow:none;backdrop-filter:none;}
 
-/* ===== Garden theme + Letters typography + subtle Christmas ===== */
-:root{
-  --bg:#F4F7EE; --bg2:#EAF1E0; --bg3:#DCE8CC;
-  --accent1:#F6D9DC; --accent2:#E9A9B4; --accent3:#C97B8A; --accent4:#7A9B5E;
-  --text:#2E3B26; --text2:#5C6E4E; --text3:#93A583;
-  --card:rgba(255,255,255,.86); --card-border:rgba(122,155,94,.22);
-  --shadow:0 6px 28px rgba(90,115,70,.10); --shadow2:0 3px 14px rgba(90,115,70,.14);
-  --radius:22px; --radius-sm:14px;
-  --font:'Nunito Sans','Poppins',sans-serif;
-  --font-serif:'Playfair Display',Georgia,serif;
-  --font-script:'Great Vibes','Caveat',cursive;
-  --holly:#B23A3A; --gold:#C9A24B; --pine:#3E5C3A;
-}
-[data-theme="dark"]{
-  --bg:#1C2618; --bg2:#25331F; --bg3:#304228;
-  --accent1:#4A2E38; --accent2:#7A4A58; --accent3:#C97B8A; --accent4:#A8C68F;
-  --text:#EDF3E4; --text2:#C4D4B2; --text3:#8FA37E;
-  --card:rgba(37,51,31,.88); --card-border:rgba(168,198,143,.20);
-  --shadow:0 6px 28px rgba(0,0,0,.35); --shadow2:0 3px 14px rgba(0,0,0,.3);
-}
-html,body{background:
-  radial-gradient(circle at 12% 8%,rgba(255,255,255,.9) 0 2px,transparent 3px),
-  radial-gradient(circle at 84% 16%,rgba(255,255,255,.8) 0 1.6px,transparent 2.6px),
-  radial-gradient(circle at 66% 78%,rgba(255,255,255,.7) 0 1.8px,transparent 2.8px),
-  radial-gradient(circle at 28% 88%,rgba(255,255,255,.75) 0 1.5px,transparent 2.5px),
-  linear-gradient(150deg,var(--bg) 0%,#FDF3F0 55%,var(--bg2) 100%);
-  background-attachment:fixed;color:var(--text);}
-[data-theme="dark"] html,[data-theme="dark"] body{background:linear-gradient(150deg,var(--bg),#2A2118 60%,var(--bg2));background-attachment:fixed;}
-/* Letters typography */
-.page-title,.home-greeting,.modal-title,.reminder-board-title,.confirm-box h3{font-family:var(--font-script);font-weight:400;letter-spacing:.01em;}
-.page-title{font-size:38px;line-height:1.15;color:var(--pine);}
-[data-theme="dark"] .page-title{color:var(--accent4);}
-.home-greeting{font-size:36px;line-height:1.15;color:var(--pine);}
-[data-theme="dark"] .home-greeting{color:var(--accent4);}
-.modal-title{font-size:30px;}
-.reminder-board-title{font-size:28px;}
-.section-heading{font-family:var(--font-serif);letter-spacing:.14em;color:var(--accent3);}
-.page-subtitle,.home-date-sub{font-family:var(--font-serif);font-style:italic;font-size:14px;}
-.login-logo h1,.sidebar-logo span{font-family:var(--font-script);font-weight:400;}
-.login-logo h1{font-size:34px;line-height:1.1;}
-.sidebar-logo span{font-size:27px;line-height:1.1;}
-.update-content,.mail-body,.reply-text{font-family:var(--font-serif);font-size:15px;}
-.handwriting,.user-note-textarea{font-family:'Caveat',cursive;}
-/* Sidebar garden + garland */
-.sidebar{background:linear-gradient(180deg,var(--bg2),#FDF0EE);border-right:1.5px solid var(--card-border);position:relative;}
-[data-theme="dark"] .sidebar{background:linear-gradient(180deg,var(--bg2),#33241F);}
-.sidebar::before{content:"✦ · ✦ · ✦ · ✦ · ✦";position:absolute;top:6px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:6px;color:var(--gold);opacity:.75;pointer-events:none;}
-.sidebar-logo-icon,.login-logo-icon{background:linear-gradient(135deg,var(--accent4),var(--pine));border-radius:50% 50% 50% 8px;box-shadow:0 4px 14px rgba(62,92,58,.3);position:relative;}
-.sidebar-logo-icon::after,.login-logo-icon::after{content:"";position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:var(--holly);box-shadow:0 0 0 2px var(--bg2);}
-.nav-item{border-radius:0 99px 99px 0;margin-right:14px;border-left:none;}
-.nav-item:hover{background:rgba(220,232,204,.7);}
-[data-theme="dark"] .nav-item:hover{background:var(--bg3);}
-.nav-item.active{background:linear-gradient(90deg,var(--bg3),var(--accent1));color:var(--pine);font-weight:700;}
-[data-theme="dark"] .nav-item.active{color:var(--accent4);}
-.avatar{background:var(--accent1);color:var(--accent3);}
-/* Cards incl dashboard notes */
-.card,.update-card,.mail-row{border-radius:var(--radius);border-color:var(--card-border);box-shadow:var(--shadow);}
-.user-note-card{background:#FFFEF9;border:1.5px solid rgba(122,155,94,.25);border-radius:26px;box-shadow:0 10px 38px rgba(90,115,70,.14);}
-[data-theme="dark"] .user-note-card{background:rgba(37,51,31,.95);}
-.user-note-top{background:linear-gradient(135deg,#EAF1E0 0%,#F6D9DC 58%,#F3C6CE 100%);}
-[data-theme="dark"] .user-note-top{background:linear-gradient(135deg,#25331F 0%,#3A2A30 58%,#4A2E38 100%);}
-.user-note-label{background:rgba(255,255,255,.6);border-color:rgba(122,155,94,.3);color:var(--pine);}
-[data-theme="dark"] .user-note-label{background:rgba(37,51,31,.6);color:var(--accent4);}
-.user-note-label .avatar-mini{background:var(--accent3);}
-.user-note-textarea::placeholder{color:rgba(122,155,94,.5);}
-.user-note-save{background:linear-gradient(135deg,var(--accent4),var(--pine));box-shadow:0 2px 12px rgba(62,92,58,.3);}
-.reminder-board-card,.last-active-strip{background:#FFFEF9;border-color:rgba(122,155,94,.22);border-radius:24px;box-shadow:0 6px 26px rgba(90,115,70,.10);}
-[data-theme="dark"] .reminder-board-card,[data-theme="dark"] .last-active-strip{background:rgba(37,51,31,.92);}
-.reminder-board-icon,.reminder-row-icon{background:linear-gradient(135deg,#DCE8CC,#F6D9DC);}
-[data-theme="dark"] .reminder-board-icon,[data-theme="dark"] .reminder-row-icon{background:linear-gradient(135deg,#304228,#4A2E38);}
-.reminder-row.pinned{background:linear-gradient(135deg,rgba(220,232,204,.55),rgba(246,217,220,.45));border-color:rgba(122,155,94,.25);}
-.badge-cat{background:var(--accent1);color:var(--accent3);}
-.badge-pin{background:linear-gradient(135deg,var(--gold),var(--holly));}
-.la-pill .avatar-sm{background:var(--accent1);color:var(--accent3);}
-/* Buttons + inputs */
-.btn{border-radius:99px;}
-.btn-primary{background:linear-gradient(135deg,var(--accent4),var(--pine));box-shadow:0 3px 14px rgba(62,92,58,.3);}
-.btn-primary:hover{box-shadow:0 5px 20px rgba(62,92,58,.4);}
-.filter-btn.active,.pill-tab.active{background:var(--pine);border-color:var(--pine);}
-.form-group input,.search-box,textarea.form-input,select.form-input{background:rgba(255,255,255,.65);border-color:var(--card-border);border-radius:var(--radius-sm);}
-[data-theme="dark"] .form-group input,[data-theme="dark"] .search-box,[data-theme="dark"] textarea.form-input,[data-theme="dark"] select.form-input{background:var(--bg2);}
-.form-group input:focus,textarea.form-input:focus,select.form-input:focus{border-color:var(--accent4);}
-.search-highlight{background:rgba(246,217,220,.8);color:var(--holly);}
-.modal,.confirm-box{background:linear-gradient(160deg,#FFFEF9,var(--bg2));border-radius:24px;}
-[data-theme="dark"] .modal,[data-theme="dark"] .confirm-box{background:linear-gradient(160deg,var(--bg2),var(--bg));}
-.login-card{border-radius:28px;background:rgba(255,254,249,.88);}
-[data-theme="dark"] .login-card{background:var(--card);}
-#login-screen{background:radial-gradient(circle at 20% 15%,rgba(246,217,220,.8),transparent 45%),radial-gradient(circle at 82% 85%,rgba(220,232,204,.9),transparent 45%),linear-gradient(140deg,var(--bg),#FDF3F0);}
-[data-theme="dark"] #login-screen{background:linear-gradient(140deg,var(--bg),#2A2118);}
-.mobile-nav{background:rgba(255,254,249,.94);border-top-color:var(--card-border);}
-[data-theme="dark"] .mobile-nav{background:var(--bg2);}
-.mobile-nav-item.active{color:var(--pine);}
-[data-theme="dark"] .mobile-nav-item.active{color:var(--accent4);}
-.mobile-nav-item.active .mnav-icon{background:rgba(220,232,204,.8);}
-.mail-badge{background:linear-gradient(135deg,var(--holly),#D95F52);}
-.mail-dot{background:var(--holly);}
-::-webkit-scrollbar-thumb{background:var(--accent2);}
-/* Chat harmonized (IG layout intact) */
-.ig-chat-header{background:#FFFEF9;border-bottom-color:rgba(122,155,94,.2);}
-[data-theme="dark"] .ig-chat-header{background:#1C2618;border-bottom-color:#304228;}
-.chat-messages{background:linear-gradient(180deg,#FDFBF4,#F4F7EE);}
-[data-theme="dark"] .chat-messages{background:#141C11;}
-.chat-bubble{background:#EAF1E0;color:#2E3B26;}
-[data-theme="dark"] .chat-bubble{background:#304228;color:#EDF3E4;}
-.chat-msg.own .chat-bubble{background:linear-gradient(135deg,#A8C68F,#E9A9B4 60%,#F2C9A0);color:#fff;}
-.chat-input-wrap{background:#FFFEF9;}
-[data-theme="dark"] .chat-input-wrap{background:#1C2618;}
-.chat-input-row{border-color:rgba(122,155,94,.3);background:#fff;}
-[data-theme="dark"] .chat-input-row{border-color:#3E5234;background:#25331F;}
-.chat-send-btn{color:var(--pine);}
-[data-theme="dark"] .chat-send-btn{color:var(--accent4);}
-.msg-quote{border-left-color:var(--accent3);}
-@media(max-width:768px){#page-chat.active{background:#FDFBF4;}[data-theme="dark"] #page-chat.active{background:#141C11;}}
-/* Call screen harmonized + festive */
-#call-overlay{background:radial-gradient(circle at 18% 12%,rgba(255,255,255,.22) 0 2px,transparent 3px),radial-gradient(circle at 82% 22%,rgba(255,255,255,.18) 0 1.6px,transparent 2.6px),radial-gradient(circle at 70% 82%,rgba(255,255,255,.16) 0 1.8px,transparent 2.8px),linear-gradient(160deg,#2E4A2C,#3E5C3A 45%,#8A5A68 100%);}
-#call-overlay .call-avatar{background:rgba(255,255,255,.2);border:2px solid rgba(201,162,75,.65);}
-.call-name{font-family:var(--font-script);font-weight:400;font-size:44px;}
-.call-accept{background:#3E7C4F;}
-.call-decline,.call-end{background:var(--holly);}
-#call-mini{background:var(--pine);}
 
-
-/* ===== Garden concept exact (Larry approved image) ===== */
-:root{
-  --bg:#FBF7EE; --bg2:#EDF2E4; --bg3:#DCE8CC;
-  --accent1:#F6DCDD; --accent2:#E3B7BC; --accent3:#C98A93; --accent4:#7A9B5E;
-  --text:#33452C; --text2:#5C6E4E; --text3:#93A583;
-  --card:#FFFDF7; --card-border:#DCE5CF;
-  --shadow:0 4px 22px rgba(90,115,70,.08); --shadow2:0 3px 14px rgba(90,115,70,.12);
-  --radius:20px; --radius-sm:14px; --radius-xs:10px;
-  --font:'Nunito Sans','Poppins',sans-serif;
-  --font-serif:'Playfair Display',Georgia,serif;
-  --font-script:'Great Vibes','Caveat',cursive;
-  --pine:#41603C; --sage:#8FAE7C; --blush:#F6DCDD; --blush-text:#9A5B63;
-}
-[data-theme="dark"]{
-  --bg:#1E2A1C; --bg2:#24331F; --bg3:#304228;
-  --accent1:#4A2E38; --accent2:#7A4A58; --accent3:#D9A0A8; --accent4:#A8C68F;
-  --text:#EDF3E4; --text2:#C4D4B2; --text3:#8FA37E;
-  --card:#2A3A24; --card-border:#3E5234;
-  --shadow:0 4px 22px rgba(0,0,0,.32); --shadow2:0 3px 14px rgba(0,0,0,.3);
-  --pine:#A8C68F; --sage:#7A9B5E; --blush:#4A2E38; --blush-text:#E3B7BC;
-}
-html,body{background:#FBF7EE;color:var(--text);font-family:var(--font);}
-[data-theme="dark"] html,[data-theme="dark"] body{background:#1E2A1C;}
-/* Sidebar: pale sage like concept */
-.sidebar{background:linear-gradient(180deg,#F2F5E9,#E9F0DC);border-right:1px solid #DCE5CF;}
-[data-theme="dark"] .sidebar{background:linear-gradient(180deg,#24331F,#1E2A1C);border-right-color:#3E5234;}
-.sidebar::before{content:none!important;animation:none!important;}
-.sidebar-logo{border-bottom:1px solid #DCE5CF;}
-[data-theme="dark"] .sidebar-logo{border-bottom-color:#3E5234;}
-.sidebar-logo span{font-family:var(--font-script);font-size:32px;font-weight:400;color:var(--pine);}
-.sidebar-logo-icon,.login-logo-icon{background:#DCE8CC;border-radius:50%;box-shadow:none;}
-.sidebar-logo-icon::after,.login-logo-icon::after{content:none!important;}
-.nav-item{margin:2px 12px;border-radius:99px;color:var(--text2);border-left:none;}
-.nav-item:hover{background:#E4EDD6;color:var(--pine);}
-[data-theme="dark"] .nav-item:hover{background:#304228;color:var(--text);}
-.nav-item.active{background:#DCE8CC;color:#3E5C3A;font-weight:700;box-shadow:none;}
-[data-theme="dark"] .nav-item.active{background:#3E5234;color:#EDF3E4;}
-.sidebar-footer{border-top:1px solid #DCE5CF;}
-[data-theme="dark"] .sidebar-footer{border-top-color:#3E5234;}
-.avatar,.la-pill .avatar-sm{background:var(--blush);color:var(--blush-text);}
-.mail-badge{background:#F0C9CC;color:#9A5B63;box-shadow:none;}
-.mail-dot{background:#D99AA2;}
-/* Headings: deep green serif; script logo only */
-.page-title,.home-greeting{font-family:var(--font-serif);font-weight:600;color:#41603C;text-shadow:none;letter-spacing:0;}
-.page-title{font-size:30px;} .home-greeting{font-size:34px;line-height:1.2;}
-[data-theme="dark"] .page-title,[data-theme="dark"] .home-greeting{color:#C9DDB4;}
-.page-subtitle,.home-date-sub{font-family:var(--font);font-style:normal;color:var(--text2);font-size:13.5px;}
-.modal-title,.reminder-board-title,.confirm-box h3{font-family:var(--font-serif);font-weight:600;color:var(--pine);}
-.section-heading{font-family:var(--font-serif);color:var(--pine);letter-spacing:.04em;}
-.login-logo h1{font-family:var(--font-script);font-weight:400;font-size:36px;color:var(--pine);}
-.update-content,.mail-body,.reply-text{font-family:var(--font);font-size:14.5px;line-height:1.7;}
-/* Cards: white/cream, thin sage border, soft shadow, tulip corner */
-.card,.update-card,.mail-row,.reminder-board-card,.last-active-strip,.login-card,.modal,.confirm-box{
-  background:#FFFDF7;border:1px solid #DCE5CF;border-radius:20px;
-  box-shadow:0 4px 22px rgba(90,115,70,.08);backdrop-filter:none;}
-[data-theme="dark"] .card,[data-theme="dark"] .update-card,[data-theme="dark"] .mail-row,
-[data-theme="dark"] .reminder-board-card,[data-theme="dark"] .last-active-strip,
-[data-theme="dark"] .login-card,[data-theme="dark"] .modal,[data-theme="dark"] .confirm-box{
-  background:#2A3A24;border-color:#3E5234;box-shadow:0 4px 22px rgba(0,0,0,.32);}
-.user-note-card{position:relative;overflow:hidden;background:#FFFDF7;border:1px solid #DCE5CF;border-radius:20px;box-shadow:0 4px 22px rgba(90,115,70,.08);}
-[data-theme="dark"] .user-note-card{background:#2A3A24;border-color:#3E5234;}
-.user-note-card::after,.reminder-board-card::after{
-  content:"";position:absolute;right:10px;bottom:6px;width:74px;height:86px;pointer-events:none;opacity:.85;
-  background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27140%27%20viewBox%3D%270%200%20120%20140%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%237A9B5E%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%3E%3Cpath%20d%3D%27M60%20138%20C58%20105%2058%2082%2060%2058%27%2F%3E%3Cpath%20d%3D%27M60%20112%20C42%20104%2032%2088%2034%2070%20C50%2076%2059%2090%2060%20112%27%2F%3E%3Cpath%20d%3D%27M60%20122%20C76%20114%2086%20100%2085%2084%20C71%2090%2062%20104%2060%20122%27%2F%3E%3C%2Fg%3E%3Cpath%20d%3D%27M38%2022%20C42%2038%2048%2050%2060%2054%20C72%2050%2078%2038%2082%2022%20C74%2028%2068%2026%2060%2014%20C52%2026%2046%2028%2038%2022Z%27%20fill%3D%27%23F2C4C8%27%20stroke%3D%27%23D99AA2%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M60%2014%20C56%2028%2056%2042%2060%2054%20C64%2042%2064%2028%2060%2014Z%27%20fill%3D%27%23F8D9DC%27%2F%3E%3C%2Fsvg%3E") no-repeat center/contain;}
-.reminder-board-card{position:relative;overflow:hidden;}
-.user-note-top{background:linear-gradient(120deg,#EEF3E2,#FBEFEA);}
-[data-theme="dark"] .user-note-top{background:linear-gradient(120deg,#304228,#3A2A30);}
-.user-note-label{background:rgba(255,255,255,.75);border:1px solid #DCE5CF;color:#41603C;}
-[data-theme="dark"] .user-note-label{background:rgba(36,51,31,.75);border-color:#3E5234;color:#C9DDB4;}
-.user-note-textarea{color:var(--text);}
-.user-note-textarea::placeholder{color:#A9B99A;}
-.reminder-board-icon,.reminder-row-icon{background:#EDF2E4;}
-[data-theme="dark"] .reminder-board-icon,[data-theme="dark"] .reminder-row-icon{background:#304228;}
-.reminder-row{background:#F7FAF0;border:1px solid #E4EDD6;}
-[data-theme="dark"] .reminder-row{background:#24331F;border-color:#3E5234;}
-.reminder-row.pinned{background:linear-gradient(120deg,#EEF3E2,#FBEFEA);border-color:#DCE5CF;}
-[data-theme="dark"] .reminder-row.pinned{background:linear-gradient(120deg,#304228,#3A2A30);border-color:#3E5234;}
-.la-pill{background:#F7FAF0;border:1px solid #DCE5CF;}
-[data-theme="dark"] .la-pill{background:#24331F;border-color:#3E5234;}
-/* Buttons & pills: sage primary, blush secondary like concept */
-.btn{border-radius:99px;}
-.btn-primary,.user-note-save{background:#8FAE7C;color:#fff;box-shadow:0 3px 12px rgba(122,155,94,.28);}
-.btn-primary:hover,.user-note-save:hover{background:#7A9B5E;box-shadow:0 4px 16px rgba(122,155,94,.34);}
-.btn-ghost{background:#FFFDF7;border:1px solid #DCE5CF;color:var(--text2);}
-.btn-ghost:hover{background:#EDF2E4;color:var(--pine);}
-[data-theme="dark"] .btn-ghost{background:#2A3A24;border-color:#3E5234;}
-.filter-btn.active,.pill-tab.active{background:#DCE8CC;border-color:#DCE8CC;color:#3E5C3A;}
-[data-theme="dark"] .filter-btn.active,[data-theme="dark"] .pill-tab.active{background:#3E5234;border-color:#3E5234;color:#EDF3E4;}
-.badge-cat{background:#DCE8CC;color:#41603C;}
-.badge-mood{background:#F6DCDD;color:#9A5B63;}
-.badge-pin{background:#F6DCDD;color:#9A5B63;}
-.reminder-badge{background:#F6DCDD;color:#9A5B63;}
-.status-bar{background:#EDF2E4;border:1px solid #DCE5CF;color:#41603C;}
-[data-theme="dark"] .status-bar{background:#24331F;border-color:#3E5234;color:#C9DDB4;}
-.form-group input,.search-box,textarea.form-input,select.form-input{background:#FFFDF7;border:1px solid #DCE5CF;border-radius:14px;color:var(--text);}
-[data-theme="dark"] .form-group input,[data-theme="dark"] .search-box,
-[data-theme="dark"] textarea.form-input,[data-theme="dark"] select.form-input{background:#24331F;border-color:#3E5234;}
-.form-group input:focus,textarea.form-input:focus,select.form-input:focus{border-color:#8FAE7C;}
-.search-highlight{background:#F6DCDD;color:#9A5B63;}
-#login-screen{background:linear-gradient(150deg,#FBF7EE,#F3EFE2 55%,#EDF2E4);}
-[data-theme="dark"] #login-screen{background:linear-gradient(150deg,#1E2A1C,#24331F);}
-.mobile-nav{background:rgba(255,253,247,.97);border-top:1px solid #DCE5CF;}
-[data-theme="dark"] .mobile-nav{background:#24331F;border-top-color:#3E5234;}
-.mobile-nav-item.active{color:#41603C;}
-[data-theme="dark"] .mobile-nav-item.active{color:#C9DDB4;}
-.mobile-nav-item.active .mnav-icon{background:#DCE8CC;}
-::-webkit-scrollbar-thumb{background:#C9D6B4;}
-/* Chat: ivory bg, sage/blush own, white other */
-.ig-chat-header{background:#FFFDF7;border-bottom:1px solid #DCE5CF;}
-[data-theme="dark"] .ig-chat-header{background:#24331F;border-bottom-color:#3E5234;}
-.chat-messages{background:#FBF7EE;}
-[data-theme="dark"] .chat-messages{background:#1E2A1C;}
-.chat-bubble{background:#FFFFFF;border:1px solid #E4EDD6;color:#33452C;box-shadow:0 2px 10px rgba(90,115,70,.07);}
-[data-theme="dark"] .chat-bubble{background:#2A3A24;border-color:#3E5234;color:#EDF3E4;}
-.chat-msg.own .chat-bubble{background:linear-gradient(135deg,#DCE8CC,#F6DCDD);border:1px solid #DCE5CF;color:#33452C;box-shadow:0 2px 10px rgba(90,115,70,.10);}
-[data-theme="dark"] .chat-msg.own .chat-bubble{background:linear-gradient(135deg,#3E5234,#5C3A42);border-color:#3E5234;color:#EDF3E4;}
-.chat-msg.own .chat-bubble .msg-author{color:#5C6E4E;}
-[data-theme="dark"] .chat-msg.own .chat-bubble .msg-author{color:#C4D4B2;}
-.chat-input-wrap{background:#FFFDF7;}
-[data-theme="dark"] .chat-input-wrap{background:#24331F;}
-.chat-input-row{border:1px solid #DCE5CF;background:#FFFFFF;}
-[data-theme="dark"] .chat-input-row{border-color:#3E5234;background:#2A3A24;}
-.chat-send-btn{color:#7A9B5E;font-weight:800;}
-[data-theme="dark"] .chat-send-btn{color:#A8C68F;}
-.chat-date-divider span{background:#EDF2E4;color:#5C6E4E;}
-[data-theme="dark"] .chat-date-divider span{background:#304228;color:#C4D4B2;}
-.reaction-bar{background:#FFFDF7;border:1px solid #DCE5CF;box-shadow:0 8px 26px rgba(90,115,70,.18);}
-[data-theme="dark"] .reaction-bar{background:#2A3A24;border-color:#3E5234;}
-.msg-quote{border-left-color:#C98A93;}
-@media(max-width:768px){#page-chat.active{background:#FBF7EE;}[data-theme="dark"] #page-chat.active{background:#1E2A1C;}}
-/* Call: soft deep garden green */
-#call-overlay{background:linear-gradient(165deg,#2E4429,#41603C 55%,#7A5A62 115%);}
-#call-overlay .call-avatar{background:rgba(255,255,255,.16);border:2px solid rgba(246,220,221,.75);box-shadow:none;}
-.call-name{font-family:var(--font-serif);font-weight:600;font-size:36px;color:#FFFDF7;text-shadow:none;}
-.call-accept{background:#7A9B5E;box-shadow:0 6px 20px rgba(0,0,0,.25);}
-.call-decline,.call-end{background:#C97B8A;box-shadow:0 6px 20px rgba(0,0,0,.25);}
-#call-mini{background:#41603C;box-shadow:0 6px 20px rgba(62,92,58,.4);}
+/* ===== Shared chat wallpaper ===== */
+.ig-profile{display:flex;align-items:center;gap:12px;flex:1;min-width:0;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.wallpaper-menu{display:none;position:absolute;top:64px;left:16px;z-index:700;background:#fff;border:1px solid #dbdbdb;border-radius:14px;box-shadow:0 12px 36px rgba(0,0,0,.22);overflow:hidden;min-width:230px;}
+[data-theme="dark"] .wallpaper-menu{background:#1c1c1c;border-color:#363636;}
+.wallpaper-menu.open{display:block;animation:reactionPop .15s ease-out;}
+.wallpaper-menu button{display:block;width:100%;text-align:left;background:none;border:none;padding:14px 18px;font-size:14.5px;font-family:inherit;color:#000;cursor:pointer;}
+[data-theme="dark"] .wallpaper-menu button{color:#fff;}
+.wallpaper-menu button:hover{background:rgba(128,128,128,.14);}
+.wallpaper-menu button + button{border-top:1px solid rgba(128,128,128,.25);}
+.wallpaper-menu .wallpaper-remove{color:#ed4956;}
+.chat-messages.has-wallpaper{background-size:cover !important;background-position:center !important;background-repeat:no-repeat !important;}
+.chat-messages.has-wallpaper .chat-date-divider span{text-shadow:0 1px 6px rgba(0,0,0,.55);}
 </style>
 </head>
 <body>
@@ -1020,10 +774,17 @@ html,body{background:#FBF7EE;color:var(--text);font-family:var(--font);}
         <div class="card chat-container" style="padding:0;position:relative;">
           <div class="ig-chat-header">
             <button class="ig-back-btn" onclick="showPage('home')" aria-label="Back">‹</button>
-            <div class="avatar" id="ig-chat-avatar">?</div>
-            <div><div class="ig-chat-name" id="ig-chat-name">Chat</div><div class="ig-chat-sub">Diary</div></div>
+            <div class="ig-profile" id="ig-profile" onclick="toggleWallpaperMenu(event)" title="Chat options">
+              <div class="avatar" id="ig-chat-avatar">?</div>
+              <div><div class="ig-chat-name" id="ig-chat-name">Chat</div><div class="ig-chat-sub">Diary</div></div>
+            </div>
             <button class="ig-call-btn" id="ig-call-btn" onclick="startDiaryCall()" title="Voice call">📞</button>
           </div>
+          <div class="wallpaper-menu" id="wallpaper-menu">
+            <button onclick="document.getElementById('wallpaper-menu').classList.remove('open');document.getElementById('chat-wallpaper-input').click()">Change chat wallpaper</button>
+            <button class="wallpaper-remove" onclick="removeChatWallpaper()">Remove wallpaper</button>
+          </div>
+          <input type="file" id="chat-wallpaper-input" accept="image/*" style="display:none" onchange="changeChatWallpaper(this)"/>
           <!-- Select mode action bar -->
           <div class="chat-select-bar" id="chat-select-bar">
             <span id="chat-select-count" style="font-size:13px;font-weight:600;color:var(--text2);">0 selected</span>
@@ -1444,6 +1205,7 @@ async function initApp() {
   renderUpdates();
   renderChat();
   setupDiaryCall();
+  startWallpaperPolling();
   updateLastSync();
   startInactivityTimer();
   setupBeforeUnload();
@@ -2775,6 +2537,7 @@ function showPage(name) {
     // applies immediately, again on double rAF, and via setTimeout fallbacks.
     renderChat();
     forceChatScrollToBottom();
+    startWallpaperPolling();
   }
 }
 
@@ -2982,6 +2745,84 @@ async function sendPhotoMessage(input) {
     renderChat();
     await updateLastActiveDB();
   } catch(e) { console.error(e); toast('Photo could not be sent. Please try again.', 'error'); }
+}
+
+
+// ---------- Shared chat wallpaper (same for both users) ----------
+const WALLPAPER_PATH = 'wallpaper/current.jpg';
+let wallpaperObjectUrl = null;
+let wallpaperSig = null;
+let wallpaperPollTimer = null;
+function wallpaperPublicUrl() {
+  const { data } = sb.storage.from('chat-photos').getPublicUrl(WALLPAPER_PATH);
+  return (data ? data.publicUrl : '') + '?t=' + Date.now();
+}
+function applyWallpaper(url) {
+  const el = document.getElementById('chat-messages');
+  if (!el) return;
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const overlay = dark ? 'rgba(0,0,0,0.25)' : 'rgba(255,255,255,0.25)';
+  el.style.backgroundImage = 'linear-gradient(' + overlay + ',' + overlay + '), url("' + url + '")';
+  el.classList.add('has-wallpaper');
+}
+function clearWallpaper() {
+  const el = document.getElementById('chat-messages');
+  if (el) { el.style.backgroundImage = ''; el.classList.remove('has-wallpaper'); }
+  if (wallpaperObjectUrl) { URL.revokeObjectURL(wallpaperObjectUrl); wallpaperObjectUrl = null; }
+  wallpaperSig = null;
+}
+async function refreshWallpaper(force) {
+  try {
+    const res = await fetch(wallpaperPublicUrl(), { cache: 'no-store' });
+    if (!res.ok) { if (wallpaperSig !== null) clearWallpaper(); return; }
+    const blob = await res.blob();
+    const sig = blob.size + ':' + blob.type;
+    if (!force && sig === wallpaperSig && wallpaperObjectUrl) return;
+    if (wallpaperObjectUrl) URL.revokeObjectURL(wallpaperObjectUrl);
+    wallpaperObjectUrl = URL.createObjectURL(blob);
+    wallpaperSig = sig;
+    applyWallpaper(wallpaperObjectUrl);
+  } catch(e) { /* network hiccup: keep current wallpaper */ }
+}
+function startWallpaperPolling() {
+  refreshWallpaper(false);
+  if (wallpaperPollTimer) return;
+  wallpaperPollTimer = setInterval(() => refreshWallpaper(false), 30000);
+}
+function toggleWallpaperMenu(event) {
+  if (event) event.stopPropagation();
+  document.getElementById('wallpaper-menu')?.classList.toggle('open');
+}
+document.addEventListener('click', (e) => {
+  const menu = document.getElementById('wallpaper-menu');
+  if (menu && menu.classList.contains('open') && !menu.contains(e.target)) menu.classList.remove('open');
+});
+// Re-apply overlay shade when light/dark theme changes
+new MutationObserver(() => { if (wallpaperObjectUrl) applyWallpaper(wallpaperObjectUrl); })
+  .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+async function changeChatWallpaper(input) {
+  const file = input.files && input.files[0];
+  input.value = '';
+  if (!file) return;
+  toast('Updating wallpaper...', '');
+  try {
+    const blob = await compressPhoto(file);
+    const { error } = await sb.storage.from('chat-photos')
+      .upload(WALLPAPER_PATH, blob, { contentType: 'image/jpeg', upsert: true });
+    if (error) { toast('Wallpaper could not be updated. Please try again.', 'error'); return; }
+    wallpaperSig = null;
+    await refreshWallpaper(true);
+    toast('Wallpaper updated', 'success');
+  } catch(e) { console.error(e); toast('Wallpaper could not be updated. Please try again.', 'error'); }
+}
+async function removeChatWallpaper() {
+  document.getElementById('wallpaper-menu')?.classList.remove('open');
+  try {
+    const { error } = await sb.storage.from('chat-photos').remove([WALLPAPER_PATH]);
+    if (error) { toast('Wallpaper could not be removed. Please try again.', 'error'); return; }
+    clearWallpaper();
+    toast('Wallpaper removed', 'success');
+  } catch(e) { console.error(e); toast('Wallpaper could not be removed. Please try again.', 'error'); }
 }
 
 // ---------- Voice call (PeerJS / WebRTC, no PIN: identity from login) ----------
