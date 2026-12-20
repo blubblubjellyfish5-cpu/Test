@@ -624,6 +624,29 @@ body.chat-open .chat-container{flex:1;height:auto;min-height:0;width:100%;max-wi
 .wallpaper-slider-row label span{font-size:12.5px;opacity:.65;font-variant-numeric:tabular-nums;}
 .wallpaper-slider-row input[type="range"]{width:100%;margin:0 0 8px;accent-color:#ed4956;cursor:pointer;}
 .wallpaper-slider-row + .wallpaper-remove{border-top:1px solid rgba(128,128,128,.25);}
+/* Wallpaper crop modal */
+.crop-modal{position:fixed;inset:0;z-index:9997;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.72);padding:16px;}
+.crop-modal.open{display:flex;}
+.crop-box{background:#fff;color:#000;border-radius:18px;padding:20px;width:min(700px,96vw);max-height:94dvh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.45);}
+[data-theme="dark"] .crop-box{background:#1c1c1c;color:#fff;}
+.crop-box h3{margin:0 0 4px;font-size:19px;}
+.crop-box p{margin:0 0 14px;font-size:13.5px;opacity:.72;line-height:1.45;}
+.crop-tabs{display:flex;gap:8px;margin-bottom:14px;}
+.crop-tabs button{flex:1;padding:11px 8px;border-radius:99px;border:1.5px solid rgba(128,128,128,.4);background:none;color:inherit;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;}
+.crop-tabs button.active{background:#ed4956;border-color:#ed4956;color:#fff;}
+.crop-frame{position:relative;overflow:hidden;margin:0 auto;background:#111;border-radius:12px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;}
+.crop-frame:active{cursor:grabbing;}
+.crop-frame img{position:absolute;max-width:none;pointer-events:none;}
+#crop-frame-portrait{aspect-ratio:9/16;width:min(calc(52dvh*9/16),281px,86vw);}
+#crop-frame-landscape{aspect-ratio:16/9;width:min(640px,90vw,calc(52dvh*16/9));}
+.crop-zoom-row{display:flex;align-items:center;gap:12px;margin:16px 2px 4px;font-size:13.5px;}
+.crop-zoom-row input[type="range"]{flex:1;accent-color:#ed4956;cursor:pointer;}
+.crop-actions{display:flex;gap:10px;margin-top:16px;}
+.crop-actions button{flex:1;padding:13px;border-radius:12px;border:none;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;}
+.crop-cancel{background:rgba(128,128,128,.2);color:inherit;}
+.crop-save{background:#ed4956;color:#fff;}
+.crop-save:disabled{opacity:.55;cursor:wait;}
+
 
 /* ===== Sidebar overlay drawer (content always full width) ===== */
 .sidebar{position:fixed;top:0;left:0;z-index:860;height:100dvh;width:220px;transform:translateX(0);transition:transform .25s ease;box-shadow:8px 0 32px rgba(0,0,0,.35);}
@@ -828,6 +851,23 @@ body.chat-open .chat-container{margin:0;}
             <button class="wallpaper-remove" onclick="removeChatWallpaper()">Remove wallpaper</button>
           </div>
           <input type="file" id="chat-wallpaper-input" accept="image/*" style="display:none" onchange="changeChatWallpaper(this)"/>
+          <div class="crop-modal" id="wallpaper-crop-modal">
+            <div class="crop-box">
+              <h3>Crop wallpaper</h3>
+              <p>Drag the photo and use zoom to choose exactly what shows on each screen. Set both, then save.</p>
+              <div class="crop-tabs">
+                <button id="crop-tab-portrait" class="active" onclick="switchCropTab('portrait')">Phone (portrait)</button>
+                <button id="crop-tab-landscape" onclick="switchCropTab('landscape')">PC (landscape)</button>
+              </div>
+              <div class="crop-frame" id="crop-frame-portrait"><img id="crop-img-portrait" alt=""></div>
+              <div class="crop-frame" id="crop-frame-landscape" style="display:none"><img id="crop-img-landscape" alt=""></div>
+              <div class="crop-zoom-row"><span>Zoom</span><input type="range" id="crop-zoom" min="1" max="3" step="0.01" value="1" oninput="onCropZoom(this.value)"></div>
+              <div class="crop-actions">
+                <button class="crop-cancel" onclick="cancelWallpaperCrop()">Cancel</button>
+                <button class="crop-save" id="crop-save-btn" onclick="saveWallpaperCrop()">Save wallpaper</button>
+              </div>
+            </div>
+          </div>
           <!-- Select mode action bar -->
           <div class="chat-select-bar" id="chat-select-bar">
             <span id="chat-select-count" style="font-size:13px;font-weight:600;color:var(--text2);">0 selected</span>
@@ -2123,7 +2163,7 @@ async function renderChat() {
     const menuHTML = `
       <button class="chat-msg-menu-btn" onclick="toggleChatMsgMenu(event,'menu-${m.id}')">⋮</button>
       <div class="chat-msg-dropdown" id="menu-${m.id}">
-        <button class="chat-msg-dropdown-item" onclick="closeChatMsgMenu('menu-${m.id}');openReactionBar('${m.id}')">😊 React</button>
+        <button class="chat-msg-dropdown-item" onclick="event.stopPropagation();closeChatMsgMenu('menu-${m.id}');openReactionBar('${m.id}')">😊 React</button>
         <button class="chat-msg-dropdown-item" onclick="closeChatMsgMenu('menu-${m.id}');startReply('${m.id}')">↩ Reply</button>
         ${isOwn ? (!chatSelectMode ? `<button class="chat-msg-dropdown-item" onclick="enterSelectAndCheck('${m.id}')">☑ Select</button>` : `<button class="chat-msg-dropdown-item" onclick="checkMsgFromMenu('${m.id}')">☑ Select this</button>`) : ''}
         ${isOwn ? `<button class="chat-msg-dropdown-item danger" onclick="closeChatMsgMenu('menu-${m.id}');confirmDeleteSingleMessage('${m.id}')">🗑️ Delete</button>` : ''}
@@ -2699,7 +2739,7 @@ async function setReaction(msgId, emoji) {
   renderChat();
 }
 async function toggleReaction(msgId) { openReactionBar(msgId); }
-const REACTION_EMOJIS = ['❤️','😂','😮','😢','😡','👍'];
+const REACTION_EMOJIS = ['❤️','😂','😮','😢','😏','😁','👍'];
 let reactionTargetId = null;
 function openReactionBar(msgId, anchorEl) {
   const m = allChat.find(x => String(x.id) === String(msgId));
@@ -2708,6 +2748,7 @@ function openReactionBar(msgId, anchorEl) {
   const bar = document.getElementById('reaction-bar');
   bar.innerHTML = REACTION_EMOJIS.map(e =>
     `<button class="${m.reaction === e ? 'active' : ''}" onclick="pickReaction('${e}')" aria-label="React ${e}">${e}</button>`).join('');
+  bar.dataset.openedAt = Date.now();
   bar.classList.add('open');
   const bubble = anchorEl || document.querySelector(`#chat-msg-${msgId} .chat-bubble`);
   const r = bubble ? bubble.getBoundingClientRect() : { top: 200, left: 40, width: 200 };
@@ -2726,7 +2767,7 @@ async function pickReaction(emoji) {
 }
 document.addEventListener('click', (e) => {
   const bar = document.getElementById('reaction-bar');
-  if (bar && bar.classList.contains('open') && !bar.contains(e.target)) closeReactionBar();
+  if (bar && bar.classList.contains('open') && !bar.contains(e.target) && Date.now() - (+bar.dataset.openedAt || 0) > 350) closeReactionBar();
 });
 // Long-press a bubble to open the reaction bar (Instagram style)
 let longPressTimer = null;
@@ -2794,14 +2835,16 @@ async function sendPhotoMessage(input) {
 
 // ---------- Shared chat wallpaper (same for both users) ----------
 const WALLPAPER_PATH = 'wallpaper/current.jpg';
+const WALLPAPER_PORTRAIT_PATH = 'wallpaper/portrait.jpg';
+const WALLPAPER_LANDSCAPE_PATH = 'wallpaper/landscape.jpg';
+const WALLPAPER_FILES = { portrait: WALLPAPER_PORTRAIT_PATH, landscape: WALLPAPER_LANDSCAPE_PATH, current: WALLPAPER_PATH };
 // Plain text, not .json: the bucket may only allow certain MIME types and
 // application/json uploads were rejected ("settings save failed").
 const WALLPAPER_SETTINGS_PATH = 'wallpaper/settings.txt';
 const WALLPAPER_SETTINGS_LEGACY_PATH = 'wallpaper/settings.json';
 const WALLPAPER_SETTINGS_LS_KEY = 'diary-wallpaper-settings';
 const WALLPAPER_DEFAULTS = { blur: 0, opacity: 80 };
-let wallpaperObjectUrl = null;
-let wallpaperSig = null;
+let wallpaperBlobs = { portrait: null, landscape: null, current: null }; // {url, sig} per file
 let wallpaperPollTimer = null;
 let wallpaperSettings = { ...WALLPAPER_DEFAULTS };
 let wallpaperSettingsSig = null;
@@ -2849,8 +2892,12 @@ function clearWallpaper() {
   const el = document.getElementById('chat-messages');
   if (layer) { layer.style.backgroundImage = ''; layer.classList.remove('on'); }
   if (el) el.classList.remove('has-wallpaper');
-  if (wallpaperObjectUrl) { URL.revokeObjectURL(wallpaperObjectUrl); wallpaperObjectUrl = null; }
-  wallpaperSig = null;
+}
+function applyOrientationWallpaper() {
+  const portrait = window.matchMedia('(orientation: portrait)').matches;
+  const pick = portrait ? (wallpaperBlobs.portrait || wallpaperBlobs.current)
+                        : (wallpaperBlobs.landscape || wallpaperBlobs.current);
+  if (pick) applyWallpaper(pick.url); else clearWallpaper();
 }
 function onWallpaperSlider(key, value) {
   wallpaperSettings = clampWallpaperSettings({ ...wallpaperSettings, [key]: Number(value) });
@@ -2912,19 +2959,30 @@ async function refreshWallpaperSettings() {
     applyWallpaperStyle();
   } catch(e) { /* network hiccup or bad data: keep current settings */ }
 }
-async function refreshWallpaper(force) {
+async function refreshWallpaperFile(key) {
   try {
-    const res = await fetch(wallpaperPublicUrl(), { cache: 'no-store' });
-    if (!res.ok) { if (wallpaperSig !== null) clearWallpaper(); return; }
+    const res = await fetch(wallpaperPublicUrl(WALLPAPER_FILES[key]), { cache: 'no-store' });
+    if (!res.ok) {
+      if (wallpaperBlobs[key]) { URL.revokeObjectURL(wallpaperBlobs[key].url); wallpaperBlobs[key] = null; }
+      return;
+    }
     const blob = await res.blob();
     const sig = blob.size + ':' + blob.type;
-    if (!force && sig === wallpaperSig && wallpaperObjectUrl) return;
-    if (wallpaperObjectUrl) URL.revokeObjectURL(wallpaperObjectUrl);
-    wallpaperObjectUrl = URL.createObjectURL(blob);
-    wallpaperSig = sig;
-    applyWallpaper(wallpaperObjectUrl);
-  } catch(e) { /* network hiccup: keep current wallpaper */ }
+    if (wallpaperBlobs[key] && wallpaperBlobs[key].sig === sig) return;
+    if (wallpaperBlobs[key]) URL.revokeObjectURL(wallpaperBlobs[key].url);
+    wallpaperBlobs[key] = { url: URL.createObjectURL(blob), sig };
+  } catch(e) { /* network hiccup: keep current file */ }
 }
+async function refreshWallpaper(force) {
+  await Promise.all(Object.keys(WALLPAPER_FILES).map(refreshWallpaperFile));
+  applyOrientationWallpaper();
+}
+window.matchMedia('(orientation: portrait)').addEventListener('change', applyOrientationWallpaper);
+let wallpaperResizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(wallpaperResizeTimer);
+  wallpaperResizeTimer = setTimeout(applyOrientationWallpaper, 200);
+});
 function startWallpaperPolling() {
   refreshWallpaper(false);
   refreshWallpaperSettings();
@@ -2942,27 +3000,155 @@ document.addEventListener('click', (e) => {
 // Opacity blends over the card background, so light/dark just works; re-apply style on theme change for safety
 new MutationObserver(() => applyWallpaperStyle())
   .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+// ---------- Wallpaper crop (separate portrait + landscape framing) ----------
+// Pure crop math: state = {zoom, cx, cy}; cx/cy = image fraction at frame center.
+function cropCoverScale(frameW, frameH, imgW, imgH) { return Math.max(frameW / imgW, frameH / imgH); }
+function clampCropState(state, frameW, frameH, imgW, imgH) {
+  const zoom = Math.min(3, Math.max(1, state.zoom || 1));
+  const scale = cropCoverScale(frameW, frameH, imgW, imgH) * zoom;
+  const halfW = (frameW / scale / 2) / imgW, halfH = (frameH / scale / 2) / imgH;
+  return {
+    zoom,
+    cx: Math.min(1 - halfW, Math.max(halfW, state.cx)),
+    cy: Math.min(1 - halfH, Math.max(halfH, state.cy))
+  };
+}
+function cropSourceRect(state, frameW, frameH, imgW, imgH) {
+  const st = clampCropState(state, frameW, frameH, imgW, imgH);
+  const scale = cropCoverScale(frameW, frameH, imgW, imgH) * st.zoom;
+  const sw = frameW / scale, sh = frameH / scale;
+  return { sx: st.cx * imgW - sw / 2, sy: st.cy * imgH - sh / 2, sw, sh };
+}
+let cropImage = null, cropObjectUrl = null, cropTab = 'portrait';
+let cropState = { portrait: { zoom: 1, cx: .5, cy: .5 }, landscape: { zoom: 1, cx: .5, cy: .5 } };
+function renderCropFrame(key) {
+  if (!cropImage) return;
+  const frame = document.getElementById('crop-frame-' + key);
+  const img = document.getElementById('crop-img-' + key);
+  const fw = frame.clientWidth, fh = frame.clientHeight;
+  if (!fw || !fh) return;
+  const iw = cropImage.naturalWidth, ih = cropImage.naturalHeight;
+  cropState[key] = clampCropState(cropState[key], fw, fh, iw, ih);
+  const st = cropState[key];
+  const scale = cropCoverScale(fw, fh, iw, ih) * st.zoom;
+  img.src = cropObjectUrl;
+  img.style.width = (iw * scale) + 'px';
+  img.style.height = (ih * scale) + 'px';
+  img.style.left = (fw / 2 - st.cx * iw * scale) + 'px';
+  img.style.top = (fh / 2 - st.cy * ih * scale) + 'px';
+}
+function switchCropTab(key) {
+  cropTab = key;
+  ['portrait', 'landscape'].forEach(k => {
+    document.getElementById('crop-frame-' + k).style.display = k === key ? '' : 'none';
+    document.getElementById('crop-tab-' + k).classList.toggle('active', k === key);
+  });
+  document.getElementById('crop-zoom').value = cropState[key].zoom;
+  renderCropFrame(key);
+}
+function onCropZoom(value) {
+  cropState[cropTab].zoom = Number(value) || 1;
+  renderCropFrame(cropTab);
+}
+['portrait', 'landscape'].forEach(key => {
+  const frame = document.getElementById('crop-frame-' + key);
+  if (!frame) return;
+  let drag = null;
+  frame.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, y: e.clientY };
+    frame.setPointerCapture(e.pointerId);
+  });
+  frame.addEventListener('pointermove', e => {
+    if (!drag || !cropImage) return;
+    const fw = frame.clientWidth, fh = frame.clientHeight;
+    const iw = cropImage.naturalWidth, ih = cropImage.naturalHeight;
+    const scale = cropCoverScale(fw, fh, iw, ih) * cropState[key].zoom;
+    cropState[key].cx -= (e.clientX - drag.x) / (iw * scale);
+    cropState[key].cy -= (e.clientY - drag.y) / (ih * scale);
+    drag = { x: e.clientX, y: e.clientY };
+    renderCropFrame(key);
+  });
+  ['pointerup', 'pointercancel'].forEach(ev => frame.addEventListener(ev, () => { drag = null; }));
+  frame.addEventListener('wheel', e => {
+    e.preventDefault();
+    cropState[key].zoom = Math.min(3, Math.max(1, cropState[key].zoom * (e.deltaY < 0 ? 1.08 : 0.93)));
+    if (key === cropTab) document.getElementById('crop-zoom').value = cropState[key].zoom;
+    renderCropFrame(key);
+  }, { passive: false });
+});
 async function changeChatWallpaper(input) {
   const file = input.files && input.files[0];
   input.value = '';
   if (!file) return;
-  toast('Updating wallpaper...', '');
   try {
-    const blob = await compressPhoto(file);
-    const { error } = await sb.storage.from('chat-photos')
-      .upload(WALLPAPER_PATH, blob, { contentType: 'image/jpeg', upsert: true });
-    if (error) { toast('Wallpaper could not be updated. Please try again.', 'error'); return; }
-    wallpaperSig = null;
+    if (cropObjectUrl) URL.revokeObjectURL(cropObjectUrl);
+    cropObjectUrl = URL.createObjectURL(file);
+    cropImage = new Image();
+    await new Promise((res, rej) => { cropImage.onload = res; cropImage.onerror = rej; cropImage.src = cropObjectUrl; });
+    cropState = { portrait: { zoom: 1, cx: .5, cy: .5 }, landscape: { zoom: 1, cx: .5, cy: .5 } };
+    document.getElementById('wallpaper-crop-modal').classList.add('open');
+    switchCropTab('portrait');
+  } catch(e) { console.error(e); toast('That image could not be opened. Please try another.', 'error'); }
+}
+function cancelWallpaperCrop() {
+  document.getElementById('wallpaper-crop-modal').classList.remove('open');
+  cropImage = null;
+  if (cropObjectUrl) { URL.revokeObjectURL(cropObjectUrl); cropObjectUrl = null; }
+}
+function renderCropBlob(key) {
+  const frame = document.getElementById('crop-frame-' + key);
+  // Frame aspect is fixed (9:16 / 16:9); use nominal size if tab is hidden.
+  const fw = frame.clientWidth || (key === 'portrait' ? 360 : 640);
+  const fh = frame.clientHeight || (key === 'portrait' ? 640 : 360);
+  const iw = cropImage.naturalWidth, ih = cropImage.naturalHeight;
+  const r = cropSourceRect(cropState[key], fw, fh, iw, ih);
+  const maxW = key === 'portrait' ? 1080 : 1920, maxH = key === 'portrait' ? 1920 : 1080;
+  const outScale = Math.min(1, maxW / r.sw, maxH / r.sh);
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(r.sw * outScale));
+  canvas.height = Math.max(1, Math.round(r.sh * outScale));
+  canvas.getContext('2d').drawImage(cropImage, r.sx, r.sy, r.sw, r.sh, 0, 0, canvas.width, canvas.height);
+  return new Promise(res => canvas.toBlob(res, 'image/jpeg', 0.85));
+}
+async function saveWallpaperCrop() {
+  if (!cropImage) return;
+  const btn = document.getElementById('crop-save-btn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+  try {
+    const portraitBlob = await renderCropBlob('portrait');
+    const landscapeBlob = await renderCropBlob('landscape');
+    if (!portraitBlob || !landscapeBlob) throw new Error('crop render failed');
+    const uploads = [
+      [WALLPAPER_PORTRAIT_PATH, portraitBlob],
+      [WALLPAPER_LANDSCAPE_PATH, landscapeBlob],
+      [WALLPAPER_PATH, landscapeBlob] // backward compat for older diary versions
+    ];
+    for (const [path, blob] of uploads) {
+      const { error } = await sb.storage.from('chat-photos')
+        .upload(path, blob, { contentType: 'image/jpeg', upsert: true });
+      if (error) throw error;
+    }
+    cancelWallpaperCrop();
     await refreshWallpaper(true);
     toast('Wallpaper updated', 'success');
-  } catch(e) { console.error(e); toast('Wallpaper could not be updated. Please try again.', 'error'); }
+  } catch(e) {
+    console.error(e);
+    toast('Wallpaper could not be updated. Please try again.', 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = 'Save wallpaper';
+  }
 }
 async function removeChatWallpaper() {
   document.getElementById('wallpaper-menu')?.classList.remove('open');
   try {
     // settings are kept on purpose, so the next wallpaper keeps blur/opacity
-    const { error } = await sb.storage.from('chat-photos').remove([WALLPAPER_PATH]);
+    const { error } = await sb.storage.from('chat-photos')
+      .remove([WALLPAPER_PORTRAIT_PATH, WALLPAPER_LANDSCAPE_PATH, WALLPAPER_PATH]);
     if (error) { toast('Wallpaper could not be removed. Please try again.', 'error'); return; }
+    Object.keys(wallpaperBlobs).forEach(k => {
+      if (wallpaperBlobs[k]) URL.revokeObjectURL(wallpaperBlobs[k].url);
+      wallpaperBlobs[k] = null;
+    });
     clearWallpaper();
     toast('Wallpaper removed', 'success');
   } catch(e) { console.error(e); toast('Wallpaper could not be removed. Please try again.', 'error'); }
