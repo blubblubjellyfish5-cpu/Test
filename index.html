@@ -215,11 +215,11 @@ select.form-input:focus{border-color:var(--accent4);outline:none;}
 .empty p{font-size:14px;}
 
 /* Toast */
-#toast-container{position:fixed;bottom:24px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:10px;}
-.toast{background:var(--text);color:var(--bg);padding:12px 20px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;box-shadow:var(--shadow2);animation:slideIn .3s ease;display:flex;align-items:center;gap:8px;}
-.toast.success{background:#22c55e;color:#fff;}
-.toast.error{background:#ef4444;color:#fff;}
-@keyframes slideIn{from{transform:translateX(60px);opacity:0;}to{transform:translateX(0);opacity:1;}}
+#toast-container{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;width:max-content;max-width:92vw;}
+.toast{background:rgba(38,38,38,.96);color:#fff;padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:500;line-height:1.35;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.28);animation:toastIn .28s ease;max-width:92vw;transition:opacity .3s ease,transform .3s ease;}
+.toast.success,.toast.error{background:rgba(38,38,38,.96);color:#fff;}
+.toast.hide{opacity:0;transform:translateY(8px);}
+@keyframes toastIn{from{transform:translateY(12px);opacity:0;}to{transform:translateY(0);opacity:1;}}
 
 /* Section heading */
 .section-heading{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:14px;}
@@ -387,12 +387,16 @@ select.form-input:focus{border-color:var(--accent4);outline:none;}
 [data-theme="dark"] #auto-logout-warning{background:linear-gradient(135deg,#422006,#57340a);color:#fcd34d;border-color:#d97706;}
 
 /* Confirmation dialog */
-.confirm-overlay{position:fixed;inset:0;background:rgba(10,5,30,0.5);z-index:2000;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.confirm-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;}
 .confirm-overlay.open{display:flex;}
-.confirm-box{background:var(--bg);border:1.5px solid var(--card-border);border-radius:18px;padding:28px 28px 22px;max-width:380px;width:90%;box-shadow:0 8px 48px rgba(180,60,50,0.2);text-align:center;}
-.confirm-box h3{font-size:17px;font-weight:700;margin-bottom:10px;}
-.confirm-box p{font-size:13px;color:var(--text2);margin-bottom:22px;line-height:1.6;}
-.confirm-actions{display:flex;gap:10px;justify-content:center;}
+.confirm-box{background:var(--bg);border-radius:16px;padding:24px 0 0;width:min(320px,92vw);box-shadow:0 16px 48px rgba(0,0,0,.32);text-align:center;overflow:hidden;animation:confirmPop .18s ease-out;}
+@keyframes confirmPop{from{transform:scale(.96);opacity:0;}to{transform:scale(1);opacity:1;}}
+.confirm-box h3{font-size:16px;font-weight:700;color:var(--text);margin:0 24px 8px;}
+.confirm-box p{font-size:13px;color:var(--text2);margin:0 24px 20px;line-height:1.55;}
+.confirm-actions{display:flex;flex-direction:column;}
+.confirm-actions .btn{width:100%;border:none;border-top:1px solid var(--card-border);border-radius:0;background:transparent;padding:14px 16px;font-size:14px;font-weight:500;color:var(--text);cursor:pointer;}
+.confirm-actions .btn:hover{background:var(--bg3);}
+.confirm-actions #confirm-ok-btn{color:#ed4956;font-weight:700;}
 
 /* Chat select mode */
 .chat-select-bar{display:none;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--bg3);border-bottom:1px solid var(--card-border);gap:10px;flex-wrap:wrap;}
@@ -481,8 +485,8 @@ select.form-input:focus{border-color:var(--accent4);outline:none;}
   .grid-2,.grid-3{grid-template-columns:1fr;}
   .modal{padding:20px 16px;}
   .chat-container{height:calc(100vh - 200px);}
-  #toast-container{bottom:80px;right:12px;left:12px;}
-  .toast{font-size:12px;padding:10px 14px;}
+  #toast-container{bottom:84px;}
+  .toast{font-size:13px;padding:10px 16px;}
   #auto-logout-warning{bottom:100px;font-size:12px;}
 }
 @media(max-width:480px){
@@ -514,24 +518,43 @@ select.form-input:focus{border-color:var(--accent4);outline:none;}
 .reply-preview .rp-text{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .reply-preview button{background:none;border:none;font-size:17px;cursor:pointer;color:var(--text2);}
 .chat-attach-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--card-border);background:var(--bg2);font-size:19px;cursor:pointer;flex-shrink:0;}
-/* Call overlay */
-#call-overlay{display:none;position:fixed;inset:0;z-index:9999;background:linear-gradient(160deg,#3A1F1A,#7A2E24 60%,#D95F52);color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;}
+/* Call overlay — Instagram style */
+#call-overlay{display:none;position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 90% at 50% 0%,#262626 0%,#000 60%);color:#fff;flex-direction:column;align-items:center;text-align:center;padding:max(28px,env(safe-area-inset-top)) 24px max(34px,env(safe-area-inset-bottom));}
 #call-overlay.active{display:flex;}
-#call-overlay .call-avatar{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;overflow:hidden;}
+#call-overlay .call-avatar{width:132px;height:132px;border-radius:50%;background:#262626;display:flex;align-items:center;justify-content:center;font-size:52px;font-weight:600;overflow:hidden;margin-top:9vh;box-shadow:0 12px 40px rgba(0,0,0,.55);}
 #call-overlay .call-avatar img{width:100%;height:100%;object-fit:cover;}
-.call-name{font-size:30px;font-weight:700;}
-.call-status{font-size:16px;opacity:.85;min-height:22px;}
-.call-timer{font-size:34px;font-weight:800;letter-spacing:2px;min-height:42px;}
-.call-mute-note{font-size:14px;background:rgba(0,0,0,.3);padding:5px 16px;border-radius:99px;display:none;}
-.call-actions{display:flex;gap:26px;margin-top:18px;align-items:center;}
-.call-round{width:68px;height:68px;border-radius:50%;border:none;font-size:28px;cursor:pointer;color:#fff;}
-.call-accept{background:#2e8b57;animation:callPulse 1s ease-in-out infinite;}
-.call-decline,.call-end{background:#c0392b;}
-.call-mute,.call-min{background:rgba(255,255,255,.22);}
-@keyframes callPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
-.call-action-label{font-size:12px;margin-top:7px;opacity:.9;}
-#call-mini{display:none;position:fixed;right:16px;bottom:86px;z-index:9998;background:#7A2E24;color:#fff;border-radius:99px;padding:12px 18px;font-weight:700;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.35);align-items:center;gap:8px;}
+.call-name{font-size:26px;font-weight:600;margin-top:22px;letter-spacing:.2px;}
+.call-status{font-size:15px;color:rgba(255,255,255,.65);min-height:21px;margin-top:6px;}
+.call-timer{font-size:15px;color:rgba(255,255,255,.65);min-height:21px;margin-top:2px;font-variant-numeric:tabular-nums;}
+.call-mute-note{font-size:13px;background:rgba(255,255,255,.14);color:#fff;padding:6px 14px;border-radius:99px;display:none;align-items:center;gap:7px;margin-top:12px;}
+.call-label-active{font-weight:700;color:#fff;}
+.call-mute-note svg{width:15px;height:15px;}
+.call-actions{display:flex;gap:26px;margin-top:auto;align-items:flex-start;justify-content:center;flex-wrap:wrap;}
+.call-round{width:64px;height:64px;border-radius:50%;border:none;cursor:pointer;color:#fff;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .1s;-webkit-tap-highlight-color:transparent;}
+.call-round:active{transform:scale(.94);}
+.call-round svg{width:28px;height:28px;}
+.call-round.toggled{background:#fff;color:#000;}
+.call-accept{background:#22c55e;animation:callPulse 1.2s ease-in-out infinite;}
+.call-decline,.call-end{background:#ed4956;}
+.call-end svg,.call-decline svg{transform:rotate(135deg);}
+@keyframes callPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.call-action-label{font-size:12px;margin-top:8px;color:rgba(255,255,255,.85);}
+#call-mini{display:none;position:fixed;right:16px;bottom:86px;z-index:9998;background:#1c1c1e;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:11px 18px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.45);align-items:center;gap:9px;font-variant-numeric:tabular-nums;}
 #call-mini.active{display:flex;}
+#call-mini svg{width:17px;height:17px;}
+#call-mini-muted{display:none;align-items:center;color:rgba(255,255,255,.75);}
+#call-overlay{overflow:hidden;}
+#call-overlay>*:not(video){position:relative;z-index:2;}
+#call-remote-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none;z-index:0;}
+#call-remote-video.show{display:block;}
+#call-self-video{position:absolute;top:max(18px,env(safe-area-inset-top));right:16px;width:104px;aspect-ratio:3/4;object-fit:cover;border-radius:16px;transform:scaleX(-1);display:none;z-index:3;background:#262626;border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.5);}
+#call-self-video.show{display:block;}
+#call-overlay.video-live .call-avatar{display:none;}
+#call-overlay.video-live .call-name{margin-top:4vh;text-shadow:0 2px 14px rgba(0,0,0,.8);}
+#call-overlay.video-live .call-status,#call-overlay.video-live .call-timer{text-shadow:0 1px 10px rgba(0,0,0,.85);}
+#call-overlay.video-live .call-actions{text-shadow:0 1px 8px rgba(0,0,0,.8);}
+.ig-call-btn.ig-video-btn{margin-left:2px;}
+@media (max-width:560px){.call-actions{gap:14px;}.call-round{width:56px;height:56px;}#call-self-video{width:88px;}}
 #photo-viewer{display:none;position:fixed;inset:0;z-index:9997;background:rgba(0,0,0,.92);align-items:center;justify-content:center;padding:18px;}
 #photo-viewer.active{display:flex;}
 #photo-viewer img{max-width:100%;max-height:100%;border-radius:12px;}
@@ -550,7 +573,7 @@ body.chat-open .main-content{overflow:hidden;}
 .ig-chat-name{font-size:15px;color:#000;}
 [data-theme="dark"] .ig-chat-name{color:#fff;}
 .ig-chat-sub{font-size:11px;color:#737373;}
-.ig-call-btn{width:40px;height:40px;background:none;color:#000;font-size:21px;}
+.ig-call-btn{width:40px;height:40px;background:none;color:#000;font-size:21px;display:flex;align-items:center;justify-content:center;}
 [data-theme="dark"] .ig-call-btn{color:#fff;}
 .chat-messages{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;padding:14px 14px 10px;scrollbar-width:none;}
 .chat-messages::-webkit-scrollbar{display:none;}
@@ -568,6 +591,8 @@ body.chat-open .main-content{overflow:hidden;}
 .chat-bubble{width:fit-content;}
 .msg-photo{width:auto;max-width:min(320px,100%);max-height:420px;height:auto;object-fit:contain;}
 .msg-quote{max-width:100%;}
+@keyframes msgFlash{0%,60%{box-shadow:0 0 0 3px rgba(232,131,122,.95),0 0 22px rgba(232,131,122,.75);}100%{box-shadow:none;}}
+.chat-bubble.msg-flash{animation:msgFlash 1.6s ease-out;}
 .chat-date-divider span{background:none;color:#8e8e8e;font-size:11px;font-weight:500;}
 .chat-input-wrap{flex-shrink:0;background:#fff;padding:8px 12px calc(8px + env(safe-area-inset-bottom));}
 [data-theme="dark"] .chat-input-wrap{background:#000;}
@@ -576,12 +601,14 @@ body.chat-open .main-content{overflow:hidden;}
 .chat-input-row input{flex:1;min-width:0;border:none;background:transparent;padding:9px 2px;font-size:16px;color:#000;}
 [data-theme="dark"] .chat-input-row input{color:#fff;}
 .chat-input-row input:focus{border:none;outline:none;}
-.chat-attach-btn{width:36px;height:36px;border:none;background:transparent;font-size:19px;}
+.chat-attach-btn{width:36px;height:36px;border:none;background:transparent;font-size:19px;display:flex;align-items:center;justify-content:center;color:var(--text);}
 .chat-send-btn{border:none;background:none;color:#0095f6;font-weight:700;font-size:14px;cursor:pointer;padding:8px 10px;flex-shrink:0;}
 .reply-preview{flex-shrink:0;}
 .reaction-bar{position:fixed;z-index:9996;display:none;gap:2px;background:#fff;border:1px solid #dbdbdb;border-radius:99px;padding:6px 10px;box-shadow:0 8px 30px rgba(0,0,0,.18);}
 [data-theme="dark"] .reaction-bar{background:#262626;border-color:#363636;}
-.reaction-bar.open{display:flex;flex-wrap:wrap;justify-content:center;max-width:92vw;animation:reactionPop .15s ease-out;}
+.reaction-bar.open{display:flex;flex-wrap:nowrap;justify-content:flex-start;width:202px;max-width:92vw;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;animation:reactionPop .15s ease-out;}
+.reaction-bar::-webkit-scrollbar{display:none;}
+.reaction-bar button{flex:0 0 auto;}
 @keyframes reactionPop{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .reaction-bar button{background:none;border:none;font-size:26px;cursor:pointer;padding:2px 4px;border-radius:50%;line-height:1;}
 .reaction-bar button:hover{transform:scale(1.25);}
@@ -837,7 +864,8 @@ body.chat-open .chat-container{margin:0;}
               <div class="avatar" id="ig-chat-avatar">?</div>
               <div><div class="ig-chat-name" id="ig-chat-name">Chat</div><div class="ig-chat-sub">Diary</div></div>
             </div>
-            <button class="ig-call-btn" id="ig-call-btn" onclick="startDiaryCall()" title="Voice call">📞</button>
+            <button class="ig-call-btn" id="ig-call-btn" onclick="startDiaryCall('voice')" title="Voice call" aria-label="Voice call"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
+            <button class="ig-call-btn ig-video-btn" id="ig-video-btn" onclick="startDiaryCall('video')" title="Video call" aria-label="Video call"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button>
           </div>
           <div class="wallpaper-menu" id="wallpaper-menu">
             <button onclick="document.getElementById('wallpaper-menu').classList.remove('open');document.getElementById('chat-wallpaper-input').click()">Change chat wallpaper</button>
@@ -883,7 +911,7 @@ body.chat-open .chat-container{margin:0;}
           <div class="reply-preview" id="reply-preview"><span>↩</span><span class="rp-text" id="reply-preview-text"></span><button onclick="cancelReply()">✕</button></div>
           <div class="chat-input-wrap">
             <div class="chat-input-row">
-              <button class="chat-attach-btn" onclick="document.getElementById('chat-photo-input').click()" title="Send photo">🖼️</button>
+              <button class="chat-attach-btn" onclick="document.getElementById('chat-photo-input').click()" title="Send photo" aria-label="Send photo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L6 18.5"/></svg></button>
               <input type="file" id="chat-photo-input" accept="image/*" style="display:none" onchange="sendPhotoMessage(this)"/>
               <input type="text" id="chat-input" placeholder="Message..." onkeydown="if(event.key==='Enter')sendMessage()"/>
               <button class="chat-send-btn" onclick="sendMessage()">Send</button>
@@ -1004,8 +1032,8 @@ body.chat-open .chat-container{margin:0;}
     <h3 id="confirm-title">Are you sure?</h3>
     <p id="confirm-msg">This action cannot be undone.</p>
     <div class="confirm-actions">
-      <button class="btn btn-ghost" onclick="confirmCancel()">Cancel</button>
-      <button class="btn btn-danger" id="confirm-ok-btn" onclick="confirmOk()">Delete</button>
+      <button class="btn" id="confirm-ok-btn" onclick="confirmOk()">Delete</button>
+      <button class="btn" onclick="confirmCancel()">Cancel</button>
     </div>
   </div>
 </div>
@@ -1164,6 +1192,16 @@ const { createClient } = supabase;
 const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // ===================== STATE =====================
+// One-time old-login clear: sessions saved before this epoch are discarded
+// on load, so every existing device must log in once after the update.
+// New logins store the epoch and persist/multi-device normally after that.
+// For a future one-time clear of all logins, just bump this string.
+const SESSION_EPOCH = '2026-12-21-clear-v1';
+// Pure decision, unit-tested: only a session carrying the current epoch
+// may auto-login; missing/mismatched epoch (old login) is cleared.
+function sessionEpochValid(savedUser, epoch) {
+  return !!(savedUser && savedUser.sessionEpoch === epoch);
+}
 let currentUser = null;
 let allUpdates = [];
 let allReplies = {};
@@ -1186,6 +1224,9 @@ let chatSelected = new Set();
 let inactivityTimer = null;
 let warningTimer = null;
 let logoutCountdownInterval = null;
+let inactivityCheckInterval = null;
+let lastActivityAt = 0;
+let lastTimerResetAt = 0;
 const INACTIVITY_LIMIT = 60 * 60 * 1000; // 1 hour
 const WARNING_BEFORE = 60 * 1000; // show warning 60s before logout
 
@@ -1201,8 +1242,17 @@ window.addEventListener('DOMContentLoaded', () => {
   applyTheme(ls('theme') || 'auto');
   const saved = sessionStorage.getItem('diary_user');
   if (saved) {
-    currentUser = JSON.parse(saved);
-    initApp();
+    let savedUser = null;
+    try { savedUser = JSON.parse(saved); } catch(e) { savedUser = null; }
+    if (sessionEpochValid(savedUser, SESSION_EPOCH)) {
+      currentUser = savedUser;
+      initApp();
+    } else {
+      // Old login from before the one-time clear: discard it and stay on
+      // the login screen. A fresh login stores the current epoch.
+      sessionStorage.removeItem('diary_user');
+      toast('Please log in again', '');
+    }
   }
   document.getElementById('login-password').addEventListener('keydown', e => {
     if (e.key === 'Enter') doLogin();
@@ -1224,7 +1274,7 @@ async function doLogin() {
     if (error) { console.error('Supabase login error:', error); showSupabaseErr(errEl, error); return; }
     if (!data) { showErr(errEl, 'User not found.'); return; }
     if (data.password !== password) { showErr(errEl, 'Incorrect password.'); return; }
-    const safeUser = { id: data.id, username: data.username, password: data.password, last_active: data.last_active };
+    const safeUser = { id: data.id, username: data.username, password: data.password, last_active: data.last_active, sessionEpoch: SESSION_EPOCH };
     currentUser = safeUser;
     sessionStorage.setItem('diary_user', JSON.stringify(safeUser));
     const { error: updateErr } = await sb.from('users').update({ last_active: new Date().toISOString() }).eq('id', safeUser.id);
@@ -1257,7 +1307,13 @@ function showSupabaseErr(el, error) {
 }
 
 function logout() {
-  clearInactivityTimers();
+  if (typeof resetCallUI === 'function') resetCallUI('idle'); // stops mic tracks fully
+  if (typeof stopCallPresence === 'function') stopCallPresence();
+  if (typeof diaryPeer !== 'undefined' && diaryPeer) {
+    try { diaryPeer.destroy(); } catch(e) {}
+    diaryPeer = null; diaryPeerReady = false;
+  }
+  clearInactivityTimers(true);
   sessionStorage.removeItem('diary_user');
   currentUser = null;
   realtimeChannels.forEach(c => sb.removeChannel(c));
@@ -1304,18 +1360,43 @@ function updateSidebarUser() {
 }
 
 // ===================== AUTO LOGOUT =====================
+// Pure decision, unit-tested: log out only after the full idle limit and
+// never while a call is ringing/calling/connected (defer until it ends).
+function idleLogoutDue(now, lastActivity, state, limit) {
+  return (now - lastActivity >= limit) && state === 'idle';
+}
+function currentCallState() {
+  return (typeof callState !== 'undefined' && callState) ? callState : 'idle';
+}
+function doIdleLogout() {
+  hideLogoutWarning();
+  logout(); // same path as manual logout: presence stops, peer destroyed, session cleared
+  toast('Logged out after 1 hour of inactivity', '');
+}
+function checkInactivity() {
+  if (!currentUser || !lastActivityAt) return false;
+  if (Date.now() - lastActivityAt < INACTIVITY_LIMIT) return false;
+  if (!idleLogoutDue(Date.now(), lastActivityAt, currentCallState(), INACTIVITY_LIMIT)) {
+    hideLogoutWarning(); // in a call: defer, the 30s check retries after it ends
+    return false;
+  }
+  doIdleLogout();
+  return true;
+}
 function startInactivityTimer() {
   clearInactivityTimers();
+  lastActivityAt = Date.now();
+  lastTimerResetAt = lastActivityAt;
   // Warning at 59 minutes
   warningTimer = setTimeout(() => {
-    showLogoutWarning();
+    if (currentCallState() === 'idle') showLogoutWarning();
   }, INACTIVITY_LIMIT - WARNING_BEFORE);
-  // Actual logout at 60 minutes
-  inactivityTimer = setTimeout(() => {
-    hideLogoutWarning();
-    toast('Logged out due to inactivity', 'error');
-    logout();
-  }, INACTIVITY_LIMIT);
+  // Actual logout at 60 minutes (wall-clock check also runs every 30s and
+  // on tab return, since timers pause/throttle in background or sleep)
+  inactivityTimer = setTimeout(checkInactivity, INACTIVITY_LIMIT);
+  if (!inactivityCheckInterval) {
+    inactivityCheckInterval = setInterval(checkInactivity, 30000);
+  }
 }
 
 function showLogoutWarning() {
@@ -1336,21 +1417,40 @@ function hideLogoutWarning() {
   if (logoutCountdownInterval) { clearInterval(logoutCountdownInterval); logoutCountdownInterval = null; }
 }
 
-function clearInactivityTimers() {
+function clearInactivityTimers(stopCheck) {
   if (inactivityTimer) { clearTimeout(inactivityTimer); inactivityTimer = null; }
   if (warningTimer) { clearTimeout(warningTimer); warningTimer = null; }
+  if (stopCheck && inactivityCheckInterval) {
+    clearInterval(inactivityCheckInterval); inactivityCheckInterval = null;
+  }
   hideLogoutWarning();
 }
 
 function resetInactivity() {
   if (!currentUser) return;
-  startInactivityTimer();
+  const now = Date.now();
+  lastActivityAt = now;
+  // Rescheduling timers on every mousemove/scroll tick is churn; the
+  // wall-clock check uses lastActivityAt, so reschedule at most every 5s.
+  if (now - lastTimerResetAt >= 5000) startInactivityTimer();
 }
 
-// Track user activity
-['mousedown','mousemove','keydown','touchstart','scroll','click'].forEach(ev => {
+// Track user activity (typing in chat/entries is covered by keydown)
+['pointerdown','keydown','touchstart','scroll','mousemove','click'].forEach(ev => {
   document.addEventListener(ev, () => { if (currentUser) resetInactivity(); }, { passive: true });
 });
+
+// Returning to the tab: check idle FIRST (a >1h absence logs out, it does
+// not count as fresh activity), then count the return as activity.
+function onTabReturn() {
+  if (!currentUser) return;
+  if (checkInactivity()) return;
+  resetInactivity();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') onTabReturn();
+});
+window.addEventListener('focus', onTabReturn);
 
 // ===================== UNSAVED CHANGES / BEFORE UNLOAD =====================
 function setupBeforeUnload() {
@@ -1415,17 +1515,17 @@ async function uploadAvatar(input) {
   if (!file) return;
   if (file.size > 2 * 1024 * 1024) { toast('Image must be under 2 MB', 'error'); return; }
   const allowed = ['image/jpeg','image/jpg','image/png','image/webp'];
-  if (!allowed.includes(file.type)) { toast('Only JPG, PNG, WebP allowed', 'error'); return; }
+  if (!allowed.includes(file.type)) { toast('Only JPG, PNG or WebP images', 'error'); return; }
   const ext = file.name.split('.').pop().toLowerCase();
   const path = `${currentUser.username}.${ext}`;
-  toast('Uploading...', '');
+  toast('Uploading', '');
   const { error } = await sb.storage.from('profile-pictures').upload(path, file, { upsert: true, contentType: file.type });
-  if (error) { console.error(error); toast('Upload failed: ' + error.message, 'error'); return; }
+  if (error) { console.error(error); toast('Upload failed', 'error'); return; }
   profilePicCache[currentUser.username] = null;
   await loadProfilePic(currentUser.username);
   setAvatarEl(document.getElementById('sidebar-avatar'), currentUser.username);
   setAvatarEl(document.getElementById('settings-avatar'), currentUser.username);
-  toast('Profile picture updated!', 'success');
+  toast('Profile picture updated', 'success');
   renderUpdates();
   renderChat();
   renderHome();
@@ -1799,7 +1899,7 @@ async function saveUserNote(username) {
     if (!error && res.data) userNotes[username] = res.data;
   }
 
-  if (error) { console.error('saveUserNote:', error); toast('Failed to save note', 'error'); return; }
+  if (error) { console.error('saveUserNote:', error); toast('Note could not be saved', 'error'); return; }
 
   noteUnsaved[username] = false;
   noteOriginalContent[username] = content;
@@ -1808,7 +1908,7 @@ async function saveUserNote(username) {
   if (unsavedEl) unsavedEl.style.display = 'none';
   if (saveBtn) saveBtn.style.display = 'none';
   renderUserNoteCard(username);
-  toast('Note saved!', 'success');
+  toast('Note saved', 'success');
   await updateLastActiveDB();
 }
 
@@ -1817,7 +1917,7 @@ async function acknowledgeNote(username) {
   if (!note || !note.id) return;
   const now = new Date().toISOString();
   const { error } = await sb.from('shared_note').update({ acknowledged_by: currentUser.username, acknowledged_at: now }).eq('id', note.id);
-  if (error) { console.error('acknowledgeNote:', error); toast('Failed to acknowledge', 'error'); return; }
+  if (error) { console.error('acknowledgeNote:', error); toast('Could not acknowledge', 'error'); return; }
   // Update local state for the note owner's record
   userNotes[username] = { ...note, acknowledged_by: currentUser.username, acknowledged_at: now };
   // Re-render viewer's card (the one we just acknowledged)
@@ -1923,22 +2023,22 @@ async function saveUpdate() {
   const category = document.getElementById('update-category').value;
   const mood = document.getElementById('update-mood').value;
   const pinned = document.getElementById('update-pinned').checked;
-  if (!content) { toast('Please write something!', 'error'); return; }
+  if (!content) { toast('Write something first', 'error'); return; }
   if (id) {
     const u = allUpdates.find(x => x.id === id);
     const now = new Date();
     const created = new Date(u.created_at);
     if ((now - created) > 10 * 60 * 1000) { toast('Editing locked after 10 minutes', 'error'); return; }
     const { error } = await sb.from('updates').update({ content, category, mood, pinned }).eq('id', id);
-    if (error) { console.error(error); toast('Failed to update', 'error'); return; }
+    if (error) { console.error(error); toast('Changes could not be saved', 'error'); return; }
   } else {
     const { error } = await sb.from('updates').insert({ author: currentUser.username, content, category, mood, pinned, seen_by: [], created_at: new Date().toISOString() });
-    if (error) { console.error(error); toast('Failed to post', 'error'); return; }
+    if (error) { console.error(error); toast('Could not post', 'error'); return; }
     await updateLastActiveDB();
   }
   closeModal('update-modal');
   await loadUpdates();
-  toast('Update saved!', 'success');
+  toast('Update saved', 'success');
 }
 
 function setUpdateFilter(f, btn) {
@@ -2022,7 +2122,7 @@ function confirmDeleteUpdate(id) {
 
 async function deleteUpdate(id) {
   const { error } = await sb.from('updates').delete().eq('id', id);
-  if (error) { console.error(error); toast('Failed to delete', 'error'); return; }
+  if (error) { console.error(error); toast('Could not delete', 'error'); return; }
   allUpdates = allUpdates.filter(u => u.id !== id);
   renderUpdates();
   toast('Deleted', 'success');
@@ -2068,7 +2168,7 @@ async function submitReply() {
   const content = document.getElementById('reply-input').value.trim();
   if (!content || !currentReplyUpdateId) return;
   const { data, error } = await sb.from('update_replies').insert({ update_id: currentReplyUpdateId, author: currentUser.username, content, created_at: new Date().toISOString() }).select().maybeSingle();
-  if (error) { console.error(error); toast('Failed to send reply', 'error'); return; }
+  if (error) { console.error(error); toast('Reply could not be sent', 'error'); return; }
   if (data) {
     if (!allReplies[currentReplyUpdateId]) allReplies[currentReplyUpdateId] = [];
     allReplies[currentReplyUpdateId].push(data);
@@ -2077,7 +2177,7 @@ async function submitReply() {
   renderRepliesModal(currentReplyUpdateId);
   renderUpdates();
   await updateLastActiveDB();
-  toast('Reply sent!', 'success');
+  toast('Reply sent', 'success');
 }
 
 function confirmDeleteReply(replyId, updateId) {
@@ -2086,7 +2186,7 @@ function confirmDeleteReply(replyId, updateId) {
 
 async function deleteReply(replyId, updateId) {
   const { error } = await sb.from('update_replies').delete().eq('id', replyId);
-  if (error) { console.error(error); toast('Failed to delete reply', 'error'); return; }
+  if (error) { console.error(error); toast('Reply could not be deleted', 'error'); return; }
   // Remove from local state
   if (allReplies[updateId]) allReplies[updateId] = allReplies[updateId].filter(r => r.id !== replyId);
   // Remove from UI
@@ -2246,11 +2346,11 @@ function confirmDeleteSingleMessage(msgId) {
       const target = allChat.find(m => m.id === msgId);
       if (target && target.image_path) { try { await sb.storage.from('chat-photos').remove([target.image_path]); } catch(e) {} }
       const { error } = await sb.from('chat_messages').delete().eq('id', msgId);
-      if (error) { console.error(error); toast('Failed to delete', 'error'); return; }
+      if (error) { console.error(error); toast('Could not delete', 'error'); return; }
       allChat = allChat.filter(m => m.id !== msgId);
       renderChat();
       toast('Message deleted', 'success');
-    } catch(e) { console.error(e); toast('Error deleting message', 'error'); }
+    } catch(e) { console.error(e); toast('Message could not be deleted', 'error'); }
   });
 }
 
@@ -2292,7 +2392,7 @@ function deleteSelectedMessages() {
       const paths = allChat.filter(m => ids.includes(m.id) && m.image_path).map(m => m.image_path);
       if (paths.length) { try { await sb.storage.from('chat-photos').remove(paths); } catch(e) {} }
       const { error } = await sb.from('chat_messages').delete().in('id', ids);
-      if (error) { console.error(error); toast('Failed to delete messages', 'error'); return; }
+      if (error) { console.error(error); toast('Messages could not be deleted', 'error'); return; }
       allChat = allChat.filter(m => !ids.includes(m.id));
       chatSelected.clear();
       chatSelectMode = false;
@@ -2301,7 +2401,7 @@ function deleteSelectedMessages() {
       renderChat();
       scrollChatToBottom();
       toast(`${count} message${count > 1 ? 's' : ''} deleted`, 'success');
-    } catch(e) { console.error(e); toast('Error deleting messages', 'error'); }
+    } catch(e) { console.error(e); toast('Messages could not be deleted', 'error'); }
   });
 }
 
@@ -2317,9 +2417,9 @@ async function sendMessage() {
     // SQL setup not run yet: send as a normal message instead of failing.
     delete row.reply_to;
     ({ data, error } = await sb.from('chat_messages').insert(row).select().maybeSingle());
-    if (!error) toast('Reply needs the SQL setup first. Message sent normally.', '');
+    if (!error) toast('Reply is not available yet. Message sent', '');
   }
-  if (error) { console.error(error); toast('Failed to send', 'error'); input.value = message; return; }
+  if (error) { console.error(error); toast('Message could not be sent', 'error'); input.value = message; return; }
   cancelReply();
   if (data && !allChat.some(m => m.id === data.id)) { allChat.push(data); }
   renderChat();
@@ -2355,18 +2455,18 @@ async function saveReminder() {
   const description = document.getElementById('reminder-desc').value.trim();
   const deadline = document.getElementById('reminder-deadline').value || null;
   const pinned = document.getElementById('reminder-pinned').checked;
-  if (!title) { toast('Please enter a title', 'error'); return; }
+  if (!title) { toast('Enter a title', 'error'); return; }
   if (id) {
     const { error } = await sb.from('reminders').update({ title, description, deadline, pinned }).eq('id', id);
-    if (error) { console.error(error); toast('Failed to update', 'error'); return; }
+    if (error) { console.error(error); toast('Changes could not be saved', 'error'); return; }
   } else {
     const { error } = await sb.from('reminders').insert({ title, description, deadline, pinned, author: currentUser.username, created_at: new Date().toISOString() });
-    if (error) { console.error(error); toast('Failed to save', 'error'); return; }
+    if (error) { console.error(error); toast('Reminder could not be saved', 'error'); return; }
     await updateLastActiveDB();
   }
   closeModal('reminder-modal');
   await loadReminders();
-  toast('Reminder saved!', 'success');
+  toast('Reminder saved', 'success');
 }
 
 function confirmDeleteReminder(id) {
@@ -2375,7 +2475,7 @@ function confirmDeleteReminder(id) {
 
 async function deleteReminder(id) {
   const { error } = await sb.from('reminders').delete().eq('id', id);
-  if (error) { console.error(error); toast('Failed to delete', 'error'); return; }
+  if (error) { console.error(error); toast('Could not delete', 'error'); return; }
   allReminders = allReminders.filter(r => r.id !== id);
   renderReminders();
   toast('Deleted', 'success');
@@ -2479,7 +2579,7 @@ async function exportSelectedData() {
   const includeNotes = document.getElementById('export-notes')?.checked;
 
   if (!includeUpdates && !includeChat && !includeReminders && !includeNotes) {
-    toast('Please select at least one item to export', 'error');
+    toast('Select at least one item', 'error');
     return;
   }
 
@@ -2498,7 +2598,7 @@ async function exportSelectedData() {
   a.download = `digital-diary-export-${new Date().toISOString().slice(0,10)}.json`;
   a.click();
   closeModal('export-modal');
-  toast('Data exported!', 'success');
+  toast('Data exported', 'success');
 }
 
 // ===================== THEME =====================
@@ -2595,7 +2695,7 @@ function deleteCurrentMail() {
   if (!id) return;
   showConfirm('Delete this mail?', 'It will be removed from the diary only. The original email stays safe in Gmail.', 'Delete', async () => {
     const { error } = await sb.from('mails').delete().eq('id', id);
-    if (error) { console.error('delete mail:', error.message, error.code); toast('Could not delete mail', 'error'); return; }
+    if (error) { console.error('delete mail:', error.message, error.code); toast('Mail could not be deleted', 'error'); return; }
     allMails = allMails.filter(m => m.id !== id);
     currentMailId = null;
     closeModal('mail-modal');
@@ -2660,7 +2760,7 @@ function toast(msg, type) {
   el.className = 'toast' + (type ? ' ' + type : '');
   el.textContent = msg;
   c.appendChild(el);
-  setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .3s'; setTimeout(() => el.remove(), 300); }, 2800);
+  setTimeout(() => { el.classList.add('hide'); setTimeout(() => el.remove(), 320); }, 2600);
 }
 
 function openModal(id) { document.getElementById(id).classList.add('open'); }
@@ -2677,7 +2777,7 @@ async function refreshAll() {
   renderUpdates();
   renderChat();
   updateLastSync();
-  toast('Refreshed!', 'success');
+  toast('Refreshed', 'success');
 }
 
 // Close modal on overlay click
@@ -2720,7 +2820,19 @@ function quoteHTML(m) {
   const q = allChat.find(x => String(x.id) === String(m.reply_to));
   if (!q) return '<div class="msg-quote">↩ Original message</div>';
   const txt = q.image_path && !q.message ? '🖼️ Photo' : (q.message || '');
-  return `<div class="msg-quote">↩ <b>${esc(q.author)}</b>: ${esc(txt.slice(0, 80))}</div>`;
+  return `<div class="msg-quote" style="cursor:pointer" onclick="event.stopPropagation();jumpToMessage('${q.id}')">↩ <b>${esc(q.author)}</b>: ${esc(txt.slice(0, 80))}</div>`;
+}
+function jumpToMessage(id) {
+  const el = document.getElementById('chat-msg-' + id);
+  if (!el) { toast('Original message not found', ''); return; }
+  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const bubble = el.querySelector('.chat-bubble');
+  if (bubble) {
+    bubble.classList.remove('msg-flash');
+    void bubble.offsetWidth;
+    bubble.classList.add('msg-flash');
+    setTimeout(() => bubble.classList.remove('msg-flash'), 1600);
+  }
 }
 function chatPhotoUrl(path) {
   const { data } = sb.storage.from('chat-photos').getPublicUrl(path);
@@ -2735,12 +2847,12 @@ async function setReaction(msgId, emoji) {
   if (!m) return;
   const next = (m.reaction === emoji) ? null : emoji;
   const { error } = await sb.from('chat_messages').update({ reaction: next }).eq('id', m.id);
-  if (error) { toast('Reactions need the SQL setup first.', 'error'); return; }
+  if (error) { toast('Reactions are not available yet', 'error'); return; }
   m.reaction = next;
   renderChat();
 }
 async function toggleReaction(msgId) { openReactionBar(msgId); }
-const REACTION_EMOJIS = ['❤️','😂','🙃','🙄','😢','😏','😁','👀','🌝','🌚','🫩','🙂','🫣'];
+const REACTION_EMOJIS = ['❤️','😂','😌','🙃','🙄','😢','😏','😁','👀','🌝','🌚','🫩','🙂','🫣','🙈'];
 let reactionTargetId = null;
 function openReactionBar(msgId, anchorEl) {
   const m = allChat.find(x => String(x.id) === String(msgId));
@@ -2753,7 +2865,8 @@ function openReactionBar(msgId, anchorEl) {
   bar.classList.add('open');
   const bubble = anchorEl || document.querySelector(`#chat-msg-${msgId} .chat-bubble`);
   const r = bubble ? bubble.getBoundingClientRect() : { top: 200, left: 40, width: 200 };
-  const bw = 280;
+  const bw = 202;
+  bar.scrollLeft = 0;
   bar.style.top = Math.max(8, r.top - 58) + 'px';
   bar.style.left = Math.min(Math.max(8, r.left + r.width / 2 - bw / 2), window.innerWidth - bw - 8) + 'px';
 }
@@ -2810,19 +2923,19 @@ async function sendPhotoMessage(input) {
   const file = input.files && input.files[0];
   input.value = '';
   if (!file) return;
-  toast('Compressing and sending photo...', '');
+  toast('Uploading', '');
   try {
     const blob = await compressPhoto(file);
     const path = currentUser.username + '/' + Date.now() + '.jpg';
     const { error: upErr } = await sb.storage.from('chat-photos').upload(path, blob, { contentType: 'image/jpeg' });
-    if (upErr) { toast('Photos need the SQL setup first.', 'error'); return; }
+    if (upErr) { toast('Photos are not available yet', 'error'); return; }
     const caption = document.getElementById('chat-input').value.trim();
     const row = { author: currentUser.username, message: caption, image_path: path, created_at: new Date().toISOString() };
     if (replyingTo) row.reply_to = replyingTo.id;
     const { data, error } = await sb.from('chat_messages').insert(row).select().maybeSingle();
     if (error) {
       try { await sb.storage.from('chat-photos').remove([path]); } catch(e) {}
-      toast('Photos need the SQL setup first.', 'error');
+      toast('Photos are not available yet', 'error');
       return;
     }
     document.getElementById('chat-input').value = '';
@@ -2830,7 +2943,7 @@ async function sendPhotoMessage(input) {
     if (data && !allChat.some(m => m.id === data.id)) allChat.push(data);
     renderChat();
     await updateLastActiveDB();
-  } catch(e) { console.error(e); toast('Photo could not be sent. Please try again.', 'error'); }
+  } catch(e) { console.error(e); toast('Photo could not be sent', 'error'); }
 }
 
 
@@ -3089,7 +3202,7 @@ async function changeChatWallpaper(input) {
     cropState = { portrait: { zoom: 1, cx: .5, cy: .5 }, landscape: { zoom: 1, cx: .5, cy: .5 } };
     document.getElementById('wallpaper-crop-modal').classList.add('open');
     switchCropTab('portrait');
-  } catch(e) { console.error(e); toast('That image could not be opened. Please try another.', 'error'); }
+  } catch(e) { console.error(e); toast('That image could not be opened', 'error'); }
 }
 function cancelWallpaperCrop() {
   document.getElementById('wallpaper-crop-modal').classList.remove('open');
@@ -3134,7 +3247,7 @@ async function saveWallpaperCrop() {
     toast('Wallpaper updated', 'success');
   } catch(e) {
     console.error(e);
-    toast('Wallpaper could not be updated. Please try again.', 'error');
+    toast('Wallpaper could not be updated', 'error');
   } finally {
     btn.disabled = false; btn.textContent = 'Save wallpaper';
   }
@@ -3145,58 +3258,159 @@ async function removeChatWallpaper() {
     // settings are kept on purpose, so the next wallpaper keeps blur/opacity
     const { error } = await sb.storage.from('chat-photos')
       .remove([WALLPAPER_PORTRAIT_PATH, WALLPAPER_LANDSCAPE_PATH, WALLPAPER_PATH]);
-    if (error) { toast('Wallpaper could not be removed. Please try again.', 'error'); return; }
+    if (error) { toast('Wallpaper could not be removed', 'error'); return; }
     Object.keys(wallpaperBlobs).forEach(k => {
       if (wallpaperBlobs[k]) URL.revokeObjectURL(wallpaperBlobs[k].url);
       wallpaperBlobs[k] = null;
     });
     clearWallpaper();
     toast('Wallpaper removed', 'success');
-  } catch(e) { console.error(e); toast('Wallpaper could not be removed. Please try again.', 'error'); }
+  } catch(e) { console.error(e); toast('Wallpaper could not be removed', 'error'); }
 }
 
-// ---------- Voice call (PeerJS / WebRTC, no PIN: identity from login) ----------
+// ---------- Voice + video call (PeerJS / WebRTC, no PIN: identity from login) ----------
 let diaryPeer = null, diaryPeerReady = false, myPeerId = null, otherPeerId = null;
+let callPresenceTimer = null, callPresencePath = null, callPresenceListenersOn = false;
+let callPeerBase = null, callPeerUserHash = null, callPresenceLastAt = 0;
 let mediaCall = null, dataConn = null, incomingMediaCall = null, callStream = null;
-let callTimerInt = null, callStartedAt = 0, callMuted = false, callState = 'idle'; // idle|calling|ringing|connected
+let callTimerInt = null, callStartedAt = 0, callMuted = false, callState = 'idle'; // idle|calling|ringing|connected|not-here|ending
+let callEndTimer = null;
 let vibrateInt = null;
+let callAudioOff = false; // incoming audio muted by me (deafen); default on every call
+let callRemoteStream = null;
+let callType = 'voice'; // voice | video
+let callCameraOn = true; // my camera (video calls only)
+let callRemoteCameraOn = true; // other side camera, via signal + track events
 async function shaHex(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function randomCallSuffix() {
+  const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+  let out = '';
+  try {
+    const buf = new Uint8Array(10);
+    crypto.getRandomValues(buf);
+    buf.forEach(b => { out += chars[b % chars.length]; });
+  } catch(e) {
+    for (let i = 0; i < 10; i++) out += chars[Math.floor(Math.random() * chars.length)];
+  }
+  return out;
+}
+function makeCallPeerId() {
+  // Unique per device/tab/session: the same user can stay logged in on
+  // phone + PC + extra tabs without fighting over one fixed PeerJS ID.
+  return callPeerBase + '-' + callPeerUserHash + '-' + randomCallSuffix();
+}
+function parseCallPresence(text, now) {
+  try {
+    const data = JSON.parse(text);
+    if (!data || typeof data.peerId !== 'string' || !data.peerId) return null;
+    const ts = Number(data.ts);
+    if (!isFinite(ts)) return null;
+    const age = (now == null ? Date.now() : now) - ts;
+    if (age < -60000 || age > 60000) return null; // stale (or clock-skewed) = not here
+    return { peerId: data.peerId, ts };
+  } catch(e) { return null; }
+}
+async function publishCallPresence(force) {
+  // Heartbeat: tell the other user which device/tab is active right now.
+  // Stored as .txt + text/plain in the existing chat-photos bucket (the
+  // bucket rejected application/json before; plain text works).
+  if (!currentUser || !diaryPeerReady || !myPeerId || !callPresencePath) return;
+  if (document.visibilityState === 'hidden') return; // background tabs must not steal calls
+  if (!force && Date.now() - callPresenceLastAt < 4000) return; // tap-spam guard
+  callPresenceLastAt = Date.now();
+  const body = new Blob([JSON.stringify({ peerId: myPeerId, ts: Date.now() })], { type: 'text/plain' });
+  try {
+    const { error } = await sb.storage.from('chat-photos')
+      .upload(callPresencePath, body, { contentType: 'text/plain', upsert: true });
+    if (error) throw error;
+  } catch(e) {
+    try {
+      await sb.storage.from('chat-photos').remove([callPresencePath]);
+      await sb.storage.from('chat-photos')
+        .upload(callPresencePath, body, { contentType: 'text/plain' });
+    } catch(e2) { /* presence is best-effort; next heartbeat retries */ }
+  }
+}
+function startCallPresence() {
+  stopCallPresence();
+  publishCallPresence(true);
+  callPresenceTimer = setInterval(publishCallPresence, 20000);
+  if (!callPresenceListenersOn) {
+    callPresenceListenersOn = true;
+    // Whichever device was touched/focused last claims incoming calls.
+    window.addEventListener('focus', () => publishCallPresence(true));
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') publishCallPresence(true);
+    });
+    document.addEventListener('pointerdown', () => publishCallPresence(false), { passive: true });
+  }
+}
+function stopCallPresence() {
+  if (callPresenceTimer) clearInterval(callPresenceTimer);
+  callPresenceTimer = null;
+}
+async function fetchOtherCallPresence() {
+  const other = otherDiaryUser();
+  if (!other) return null;
+  try {
+    const path = 'presence/' + (await shaHex(other.username)).slice(0, 16) + '.txt';
+    const res = await fetch(wallpaperPublicUrl(path) + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) return null;
+    return parseCallPresence(await res.text());
+  } catch(e) { return null; }
+}
+function createDiaryPeer(retriesLeft) {
+  myPeerId = makeCallPeerId();
+  diaryPeerReady = false;
+  if (diaryPeer) { try { diaryPeer.destroy(); } catch(e) {} }
+  diaryPeer = new Peer(myPeerId, { debug: 0 });
+  diaryPeer.on('open', () => { diaryPeerReady = true; startCallPresence(); });
+  diaryPeer.on('call', onIncomingCall);
+  diaryPeer.on('connection', conn => {
+    dataConn = conn;
+    if (conn.peer) otherPeerId = conn.peer; // reply signals go to the actual caller device
+    wireDataConn(conn);
+  });
+  diaryPeer.on('error', err => {
+    if (err.type === 'unavailable-id' && retriesLeft > 0) {
+      createDiaryPeer(retriesLeft - 1); // fresh random suffix, try again
+    } else if (err.type === 'peer-unavailable' && callState === 'calling') {
+      showCallNotHere();
+    }
+  });
+  diaryPeer.on('disconnected', () => { try { diaryPeer.reconnect(); } catch(e) {} });
 }
 async function setupDiaryCall() {
   updateIgChatHeader();
   const other = otherDiaryUser();
   if (!other || typeof Peer === 'undefined') return;
   const pair = [currentUser.username, other.username].sort().join('|');
-  const base = 'diarycall-' + (await shaHex('digital-diary:' + pair)).slice(0, 28);
-  myPeerId = base + '-' + (await shaHex(currentUser.username)).slice(0, 8);
-  otherPeerId = base + '-' + (await shaHex(other.username)).slice(0, 8);
-  if (diaryPeer) { try { diaryPeer.destroy(); } catch(e) {} }
-  diaryPeer = new Peer(myPeerId, { debug: 0 });
-  diaryPeer.on('open', () => { diaryPeerReady = true; });
-  diaryPeer.on('call', onIncomingCall);
-  diaryPeer.on('connection', conn => { dataConn = conn; wireDataConn(conn); });
-  diaryPeer.on('error', err => {
-    if (err.type === 'peer-unavailable' && callState === 'calling') {
-      toast('The other person is not in the diary right now.', 'error');
-      resetCallUI('idle');
-    }
-  });
-  diaryPeer.on('disconnected', () => { try { diaryPeer.reconnect(); } catch(e) {} });
+  callPeerBase = 'diarycall-' + (await shaHex('digital-diary:' + pair)).slice(0, 28);
+  callPeerUserHash = (await shaHex(currentUser.username)).slice(0, 8);
+  callPresencePath = 'presence/' + (await shaHex(currentUser.username)).slice(0, 16) + '.txt';
+  createDiaryPeer(2);
 }
 function wireDataConn(conn) {
   conn.on('data', msg => {
     if (!msg || !msg.type) return;
     if (msg.type === 'mute') {
-      document.getElementById('call-remote-muted').style.display = msg.muted ? 'block' : 'none';
-      document.getElementById('call-mini-muted').style.display = msg.muted ? 'inline' : 'none';
+      // Remote mute shows only under the profile picture on the full-screen
+      // call screen. The mini pill mute sign is for MY mute only
+      // (updateCallMuteUI), never driven by this signal.
+      const other = otherDiaryUser();
+      document.getElementById('call-remote-muted-text').textContent =
+        other ? other.username + ' is muted' : 'Muted';
+      document.getElementById('call-remote-muted').style.display = msg.muted ? 'inline-flex' : 'none';
+    } else if (msg.type === 'camera') {
+      callRemoteCameraOn = !!msg.on;
+      updateCallVideoUI();
     } else if (msg.type === 'declined') {
-      toast('Call declined', '');
-      resetCallUI('idle');
+      showCallEndStatus('Call declined');
     } else if (msg.type === 'ended') {
-      toast('Call ended', '');
-      resetCallUI('idle');
+      showCallEndStatus('Call ended');
     }
   });
 }
@@ -3209,9 +3423,190 @@ function sendCallSignal(type, extra) {
     conn.on('open', () => conn.send(payload));
   }
 }
-async function getCallMic() {
-  if (!callStream) callStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+async function getCallMedia(video) {
+  stopCallMic(); // fresh tracks every call; nothing left running from before
+  callStream = await navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    video: video ? {
+      facingMode: 'user',
+      width: { ideal: 640, max: 1280 },
+      height: { ideal: 480, max: 720 },
+      frameRate: { ideal: 24, max: 30 }
+    } : false
+  });
+  callCameraOn = !!video;
+  updateCallVideoUI();
   return callStream;
+}
+function callPermissionMessage(video) {
+  return video
+    ? 'Camera and microphone access is needed for video calls'
+    : 'Microphone access is needed for calls';
+}
+function stopCallMic() {
+  // Fully release mic + camera so the browser/OS ends the "call in progress" state.
+  if (callStream) {
+    callStream.getTracks().forEach(t => { try { t.stop(); } catch(e) {} });
+    callStream = null;
+  }
+}
+// Incoming-audio mute (deafen): plain element playback, muted + volume 0
+// while off so the other side is fully silent. My mic is unaffected.
+function callAudioOutputState(off) {
+  return { muted: !!off, volume: off ? 0 : 1 };
+}
+function applyCallAudioOff() {
+  const audio = document.getElementById('call-remote-audio');
+  if (!audio) return;
+  const st = callAudioOutputState(callAudioOff);
+  audio.muted = st.muted;
+  audio.volume = st.volume;
+}
+function playRemoteElement(audio) {
+  if (!audio) return;
+  if (callRemoteStream && audio.srcObject !== callRemoteStream) audio.srcObject = callRemoteStream;
+  applyCallAudioOff(); // honour a toggle made before the stream arrived
+  const r = audio.play(); if (r && r.catch) r.catch(() => {});
+}
+function stopCallRemoteAudio() {
+  callRemoteStream = null;
+  const audio = document.getElementById('call-remote-audio');
+  if (audio) {
+    try { audio.pause(); } catch(e) {}
+    audio.srcObject = null;
+    audio.muted = false;
+    audio.volume = 1;
+  }
+  const video = document.getElementById('call-remote-video');
+  if (video) {
+    try { video.pause(); } catch(e) {}
+    video.srcObject = null;
+    video.classList.remove('show');
+  }
+  const self = document.getElementById('call-self-video');
+  if (self) { self.srcObject = null; self.classList.remove('show'); }
+  const overlay = document.getElementById('call-overlay');
+  if (overlay) overlay.classList.remove('video-live');
+}
+const CALL_SVG = {
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg>',
+  micOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/><line x1="3" y1="3" x2="21" y2="21"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg>',
+  video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>',
+  videoOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/><line x1="3" y1="3" x2="21" y2="21"/></svg>',
+  soundOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>'
+};
+function updateCallMuteUI() {
+  const btn = document.getElementById('call-mute-btn');
+  btn.innerHTML = callMuted ? CALL_SVG.micOff : CALL_SVG.mic;
+  btn.classList.toggle('toggled', callMuted);
+  btn.setAttribute('aria-label', callMuted ? 'Unmute' : 'Mute');
+  btn.setAttribute('aria-pressed', callMuted ? 'true' : 'false');
+  const label = document.getElementById('call-mute-label');
+  label.textContent = callMuted ? 'Unmute' : 'Mute';
+  label.classList.toggle('call-label-active', callMuted);
+  const mini = document.getElementById('call-mini-muted');
+  mini.innerHTML = CALL_SVG.micOff;
+  mini.style.display = callMuted ? 'inline-flex' : 'none';
+}
+function updateCallSoundUI() {
+  const btn = document.getElementById('call-sound-btn');
+  if (!btn) return;
+  btn.innerHTML = callAudioOff ? CALL_SVG.soundOff : CALL_SVG.sound;
+  btn.classList.toggle('toggled', callAudioOff);
+  btn.setAttribute('aria-label', callAudioOff ? 'Turn sound on' : 'Turn sound off');
+  btn.setAttribute('aria-pressed', callAudioOff ? 'true' : 'false');
+  const label = document.getElementById('call-sound-label');
+  label.textContent = callAudioOff ? 'Sound off' : 'Sound';
+  label.classList.toggle('call-label-active', callAudioOff);
+  const note = document.getElementById('call-audio-off');
+  if (note) note.style.display =
+    (callAudioOff && (callState === 'calling' || callState === 'connected')) ? 'inline-flex' : 'none';
+}
+function toggleCallSound() {
+  callAudioOff = !callAudioOff;
+  applyCallAudioOff();
+  updateCallSoundUI();
+}
+function updateCallCameraUI() {
+  const btn = document.getElementById('call-camera-btn');
+  if (!btn) return;
+  btn.innerHTML = callCameraOn ? CALL_SVG.video : CALL_SVG.videoOff;
+  btn.classList.toggle('toggled', !callCameraOn);
+  btn.setAttribute('aria-label', callCameraOn ? 'Turn camera off' : 'Turn camera on');
+  btn.setAttribute('aria-pressed', callCameraOn ? 'false' : 'true');
+  const label = document.getElementById('call-camera-label');
+  label.textContent = callCameraOn ? 'Camera' : 'Camera off';
+  label.classList.toggle('call-label-active', !callCameraOn);
+}
+function updateCallVideoUI() {
+  const overlay = document.getElementById('call-overlay');
+  const remote = document.getElementById('call-remote-video');
+  const self = document.getElementById('call-self-video');
+  if (!overlay || !remote || !self) return;
+  const remoteTrack = callRemoteStream && callRemoteStream.getVideoTracks()
+    .find(t => t.readyState === 'live' && !t.muted);
+  const showRemote = callType === 'video' && !!remoteTrack && callRemoteCameraOn &&
+    (callState === 'connected' || callState === 'calling');
+  if (showRemote && remote.srcObject !== callRemoteStream) {
+    remote.srcObject = callRemoteStream;
+    const r = remote.play(); if (r && r.catch) r.catch(() => {});
+  }
+  remote.classList.toggle('show', showRemote);
+  overlay.classList.toggle('video-live', showRemote);
+  const selfTrack = callStream && callStream.getVideoTracks()
+    .find(t => t.readyState === 'live' && t.enabled);
+  const showSelf = callType === 'video' && callCameraOn && !!selfTrack &&
+    (callState === 'calling' || callState === 'connected' || callState === 'ringing');
+  if (showSelf && self.srcObject !== callStream) {
+    self.srcObject = callStream;
+    const r = self.play(); if (r && r.catch) r.catch(() => {});
+  }
+  if (!showSelf) self.srcObject = null;
+  self.classList.toggle('show', showSelf);
+  updateCallCameraUI();
+}
+async function toggleCallCamera() {
+  // Video calls only. Camera off stops the track fully (no camera light);
+  // camera on re-acquires and swaps the sender track, no renegotiation.
+  if (callType !== 'video' || !callStream) return;
+  if (callCameraOn) {
+    callCameraOn = false;
+    callStream.getVideoTracks().forEach(t => { try { t.stop(); } catch(e) {} callStream.removeTrack(t); });
+    const pc = mediaCall && mediaCall.peerConnection;
+    if (pc) {
+      const sender = pc.getSenders().find(sn => sn.track && sn.track.kind === 'video') ||
+        pc.getSenders().find(sn => !sn.track);
+      if (sender) { try { await sender.replaceTrack(null); } catch(e) {} }
+    }
+  } else {
+    try {
+      const cam = await navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: 'user', width: { ideal: 640, max: 1280 },
+          height: { ideal: 480, max: 720 }, frameRate: { ideal: 24, max: 30 } }
+      });
+      const track = cam.getVideoTracks()[0];
+      if (!track) return;
+      if (callState === 'idle' || callState === 'ending' || callType !== 'video') {
+        try { track.stop(); } catch(e) {}
+        return;
+      }
+      callStream.addTrack(track);
+      callCameraOn = true;
+      const pc = mediaCall && mediaCall.peerConnection;
+      if (pc) {
+        const sender = pc.getSenders().find(sn => !sn.track) ||
+          pc.getSenders().find(sn => sn.track && sn.track.kind === 'video');
+        if (sender) { try { await sender.replaceTrack(track); } catch(e) {} }
+      }
+    } catch(e) {
+      toast('Camera and microphone access is needed for video calls', 'error');
+      return;
+    }
+  }
+  sendCallSignal('camera', { on: callCameraOn });
+  updateCallVideoUI();
 }
 function showCallOverlay(status) {
   const other = otherDiaryUser();
@@ -3220,80 +3615,168 @@ function showCallOverlay(status) {
   document.getElementById('call-status').textContent = status || '';
   document.getElementById('call-overlay').classList.add('active');
   document.getElementById('call-mini').classList.remove('active');
+  updateCallVideoUI();
 }
-function setCallButtons(mode) { // ringing | calling | connected
+function setCallButtons(mode) { // ringing | calling | connected | not-here | ending
   document.getElementById('call-accept-wrap').style.display = mode === 'ringing' ? 'block' : 'none';
-  document.getElementById('call-mute-wrap').style.display = mode === 'connected' ? 'block' : 'none';
+  document.getElementById('call-mute-wrap').style.display =
+    (mode === 'calling' || mode === 'connected') ? 'block' : 'none';
+  document.getElementById('call-sound-wrap').style.display =
+    (mode === 'calling' || mode === 'connected') ? 'block' : 'none';
+  document.getElementById('call-camera-wrap').style.display =
+    (callType === 'video' && (mode === 'calling' || mode === 'connected')) ? 'block' : 'none';
   document.getElementById('call-min-wrap').style.display = mode === 'connected' ? 'block' : 'none';
   document.getElementById('call-end-label').textContent = mode === 'ringing' ? 'Decline' : 'End';
+  updateCallMuteUI();
+  updateCallSoundUI();
+  updateCallCameraUI();
 }
-async function startDiaryCall() {
+function setCallStatus(text) {
+  document.getElementById('call-status').textContent = text;
+}
+// Other user is not in the diary: stay on the call screen, mic released,
+// until the caller taps End. No popup.
+function showCallNotHere() {
+  if (callState === 'idle' || callState === 'ending') return;
+  callState = 'not-here';
+  stopCallVibrate();
+  stopCallTimer();
+  stopCallMic();
+  showCallOverlay('Calling\u2026 user is not here');
+  setCallButtons('not-here');
+}
+// Declined / ended / failed: show the result on the call screen briefly,
+// then close. No popup.
+function showCallEndStatus(text) {
+  if (callState === 'idle' || callState === 'ending') return;
+  callState = 'ending'; // set before closing so close handlers stay quiet
+  stopCallVibrate();
+  stopCallTimer();
+  try { if (incomingMediaCall) incomingMediaCall.close(); } catch(e) {}
+  try { if (mediaCall) mediaCall.close(); } catch(e) {}
+  incomingMediaCall = null; mediaCall = null;
+  stopCallMic();
+  stopCallRemoteAudio();
+  showCallOverlay(text);
+  setCallButtons('ending');
+  if (callEndTimer) clearTimeout(callEndTimer);
+  callEndTimer = setTimeout(() => { callEndTimer = null; resetCallUI('idle'); }, 1500);
+}
+async function startDiaryCall(type) {
   if (callState !== 'idle') return;
-  if (!diaryPeerReady) { toast('Call is getting ready, one moment...', ''); setupDiaryCall(); return; }
-  try { await getCallMic(); } catch(e) { toast('Please allow microphone access to make a call.', 'error'); return; }
+  callType = type === 'video' ? 'video' : 'voice';
+  callCameraOn = callType === 'video';
+  callRemoteCameraOn = true;
   callState = 'calling';
-  showCallOverlay('Calling...');
+  showCallOverlay('Calling\u2026');
   setCallButtons('calling');
-  sendCallSignal('ringing');
-  mediaCall = diaryPeer.call(otherPeerId, callStream);
-  if (!mediaCall) { toast('Call could not connect. Please try again.', 'error'); resetCallUI('idle'); return; }
+  try { await getCallMedia(callType === 'video'); } catch(e) {
+    const msg = callPermissionMessage(callType === 'video');
+    resetCallUI('idle');
+    toast(msg, 'error');
+    return;
+  }
+  if (callState !== 'calling') { stopCallMic(); return; } // ended while mic prompt was open
+  if (!diaryPeerReady) {
+    setupDiaryCall();
+    const deadline = Date.now() + 6000;
+    while (!diaryPeerReady && callState === 'calling' && Date.now() < deadline) {
+      await new Promise(r => setTimeout(r, 250));
+    }
+    if (callState !== 'calling') { stopCallMic(); return; }
+    if (!diaryPeerReady) { showCallNotHere(); return; }
+  }
+  const presence = await fetchOtherCallPresence();
+  if (callState !== 'calling') { stopCallMic(); return; }
+  if (!presence) { showCallNotHere(); return; }
+  if (otherPeerId !== presence.peerId && dataConn) {
+    try { dataConn.close(); } catch(e) {}
+    dataConn = null; // signals must go to the same device we are calling
+  }
+  otherPeerId = presence.peerId;
+  setCallStatus('Waiting to receive\u2026');
+  sendCallSignal('ringing', { callType });
+  mediaCall = diaryPeer.call(otherPeerId, callStream, { metadata: { callType } });
+  if (!mediaCall) { showCallEndStatus('Call could not connect'); return; }
   wireMediaCall(mediaCall);
 }
 function onIncomingCall(call) {
   if (callState !== 'idle') { try { call.close(); } catch(e) {} return; }
   incomingMediaCall = call;
+  if (call.peer) otherPeerId = call.peer;
+  callType = (call.metadata && call.metadata.callType === 'video') ? 'video' : 'voice';
+  callCameraOn = callType === 'video';
+  callRemoteCameraOn = true;
   callState = 'ringing';
-  showCallOverlay('Incoming voice call');
+  showCallOverlay(callType === 'video' ? 'Incoming video call' : 'Incoming voice call');
   setCallButtons('ringing');
   if (navigator.vibrate) {
     navigator.vibrate([400, 200, 400, 200, 400]);
     vibrateInt = setInterval(() => navigator.vibrate([400, 200, 400]), 1600);
   }
-  call.on('close', () => { if (callState === 'ringing') resetCallUI('idle'); });
+  call.on('close', () => { if (callState === 'ringing') showCallEndStatus('Call ended'); });
 }
 async function acceptDiaryCall() {
   if (!incomingMediaCall) return;
-  try { await getCallMic(); } catch(e) { toast('Please allow microphone access.', 'error'); return; }
+  try { await getCallMedia(callType === 'video'); } catch(e) {
+    const msg = callPermissionMessage(callType === 'video');
+    sendCallSignal('declined');
+    resetCallUI('idle');
+    toast(msg, 'error');
+    return;
+  }
+  if (!incomingMediaCall) { stopCallMic(); return; } // caller hung up during prompt
   stopCallVibrate();
   mediaCall = incomingMediaCall;
   incomingMediaCall = null;
   mediaCall.answer(callStream);
   wireMediaCall(mediaCall);
-  document.getElementById('call-status').textContent = 'Connecting...';
+  setCallStatus('Connecting\u2026');
   setCallButtons('calling');
 }
 function wireMediaCall(call) {
   call.on('stream', stream => {
+    callRemoteStream = stream;
     const audio = document.getElementById('call-remote-audio');
     audio.srcObject = stream;
-    audio.play().catch(() => {});
+    playRemoteElement(audio); // applies audio-off if toggled before stream
+    stream.getVideoTracks().forEach(t => {
+      t.onmute = updateCallVideoUI;
+      t.onunmute = updateCallVideoUI;
+      t.onended = updateCallVideoUI;
+    });
     callState = 'connected';
     document.getElementById('call-status').textContent = 'Connected';
     setCallButtons('connected');
+    updateCallVideoUI();
     startCallTimer();
     sendCallSignal('mute', { muted: callMuted });
+    if (callType === 'video') sendCallSignal('camera', { on: callCameraOn });
   });
-  call.on('close', () => { if (callState === 'connected' || callState === 'calling') resetCallUI('idle'); });
-  call.on('error', () => { toast('Call connection problem', 'error'); resetCallUI('idle'); });
+  call.on('close', () => {
+    if (callState === 'connected' || callState === 'calling') showCallEndStatus('Call ended');
+  });
+  call.on('error', () => { showCallEndStatus('Call could not connect'); });
 }
 function toggleCallMute() {
   if (!callStream) return;
   callMuted = !callMuted;
   callStream.getAudioTracks().forEach(t => { t.enabled = !callMuted; });
-  document.getElementById('call-mute-btn').textContent = callMuted ? '🔇' : '🎙️';
-  document.getElementById('call-mute-label').textContent = callMuted ? 'Unmute' : 'Mute';
+  updateCallMuteUI();
   sendCallSignal('mute', { muted: callMuted });
 }
 function endDiaryCall(notify) {
   if (callState === 'ringing' && notify) sendCallSignal('declined');
-  else if (notify && callState !== 'idle') sendCallSignal('ended');
+  else if (notify && (callState === 'calling' || callState === 'connected')) sendCallSignal('ended');
   resetCallUI('idle');
 }
 function minimizeCall() {
+  updateCallMuteUI(); // mini pill mute sign = my own mute only
   document.getElementById('call-overlay').classList.remove('active');
   document.getElementById('call-mini').classList.add('active');
 }
 function restoreCall() {
+  updateCallMuteUI();
   document.getElementById('call-mini').classList.remove('active');
   document.getElementById('call-overlay').classList.add('active');
 }
@@ -3318,18 +3801,23 @@ function stopCallVibrate() {
 function resetCallUI(state) {
   stopCallVibrate();
   stopCallTimer();
+  if (callEndTimer) { clearTimeout(callEndTimer); callEndTimer = null; }
+  callState = state || 'idle'; // set before closing so close handlers stay quiet
   try { if (incomingMediaCall) incomingMediaCall.close(); } catch(e) {}
   try { if (mediaCall) mediaCall.close(); } catch(e) {}
   incomingMediaCall = null; mediaCall = null;
-  callState = state || 'idle';
   callMuted = false;
-  if (callStream) callStream.getAudioTracks().forEach(t => { t.enabled = true; });
-  document.getElementById('call-mute-btn').textContent = '🎙️';
-  document.getElementById('call-mute-label').textContent = 'Mute';
+  callAudioOff = false; // next call starts with sound on
+  callType = 'voice';
+  callCameraOn = true;
+  callRemoteCameraOn = true;
+  stopCallMic(); // mic + camera tracks fully stopped
+  updateCallMuteUI();
+  updateCallSoundUI();
+  updateCallCameraUI();
   document.getElementById('call-remote-muted').style.display = 'none';
-  document.getElementById('call-mini-muted').style.display = 'none';
   document.getElementById('call-timer').textContent = '';
-  document.getElementById('call-remote-audio').srcObject = null;
+  stopCallRemoteAudio(); // clear remote audio
   document.getElementById('call-overlay').classList.remove('active');
   document.getElementById('call-mini').classList.remove('active');
 }
@@ -3364,23 +3852,27 @@ function closeSidebarDrawer(){ hideSidebar(); }
 })();
 </script>
 
-<!-- ===== Voice call UI (added) ===== -->
+<!-- ===== Voice + video call UI (Instagram style) ===== -->
 <div id="call-overlay">
+  <video id="call-remote-video" autoplay playsinline muted></video>
+  <video id="call-self-video" autoplay playsinline muted></video>
   <div class="call-avatar" id="call-avatar">?</div>
   <div class="call-name" id="call-name">Call</div>
+  <div class="call-mute-note" id="call-remote-muted"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/><line x1="3" y1="3" x2="21" y2="21"/></svg><span id="call-remote-muted-text">Muted</span></div>
+  <div class="call-mute-note" id="call-audio-off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg><span>Audio off</span></div>
   <div class="call-status" id="call-status"></div>
   <div class="call-timer" id="call-timer"></div>
-  <div class="call-mute-note" id="call-remote-muted">🔇 Muted</div>
   <div class="call-actions">
-    <div id="call-accept-wrap" style="display:none"><button class="call-round call-accept" onclick="acceptDiaryCall()">📞</button><div class="call-action-label">Accept</div></div>
-    <div id="call-mute-wrap" style="display:none"><button class="call-round call-mute" id="call-mute-btn" onclick="toggleCallMute()">🎙️</button><div class="call-action-label" id="call-mute-label">Mute</div></div>
-    <div id="call-min-wrap" style="display:none"><button class="call-round call-min" onclick="minimizeCall()">▾</button><div class="call-action-label">Minimize</div></div>
-    <div><button class="call-round call-end" onclick="endDiaryCall(true)">📵</button><div class="call-action-label" id="call-end-label">End</div></div>
+    <div id="call-mute-wrap" style="display:none"><button class="call-round call-mute" id="call-mute-btn" onclick="toggleCallMute()" aria-label="Mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 19v3"/></svg></button><div class="call-action-label" id="call-mute-label">Mute</div></div>
+    <div id="call-camera-wrap" style="display:none"><button class="call-round call-camera" id="call-camera-btn" onclick="toggleCallCamera()" aria-label="Turn camera off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button><div class="call-action-label" id="call-camera-label">Camera</div></div>
+    <div id="call-sound-wrap" style="display:none"><button class="call-round call-sound" id="call-sound-btn" onclick="toggleCallSound()" aria-label="Turn sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button><div class="call-action-label" id="call-sound-label">Sound</div></div>
+    <div id="call-min-wrap" style="display:none"><button class="call-round call-min" onclick="minimizeCall()" aria-label="Minimize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="call-action-label">Minimize</div></div>
+    <div id="call-accept-wrap" style="display:none"><button class="call-round call-accept" onclick="acceptDiaryCall()" aria-label="Accept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><div class="call-action-label">Accept</div></div>
+    <div><button class="call-round call-end" onclick="endDiaryCall(true)" aria-label="End call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><div class="call-action-label" id="call-end-label">End</div></div>
   </div>
-  <div style="font-size:12px;opacity:.65;margin-top:10px;">Calls ring only while the diary is open.</div>
   <audio id="call-remote-audio" autoplay playsinline></audio>
 </div>
-<div id="call-mini" onclick="restoreCall()"><span>📞</span><span id="call-mini-timer">00:00</span><span id="call-mini-muted" style="display:none">🔇</span></div>
+<div id="call-mini" onclick="restoreCall()"><span style="display:inline-flex"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span id="call-mini-timer">00:00</span><span id="call-mini-muted"></span></div>
 <div class="reaction-bar" id="reaction-bar"></div>
 <div id="photo-viewer" onclick="this.classList.remove('active')"><img id="photo-viewer-img" alt="photo"/></div>
 
