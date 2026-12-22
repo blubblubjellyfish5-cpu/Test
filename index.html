@@ -367,7 +367,12 @@ select.form-input:focus{border-color:var(--accent4);outline:none;}
 .la-pill .avatar-sm{width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:700;background:var(--accent1);color:var(--accent4);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;}
 .la-pill .avatar-sm img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
 .la-pill-name{font-size:12px;font-weight:600;color:var(--text);line-height:1.2;}
-.la-pill-time{font-size:10px;color:var(--text3);}
+.la-pill-time{font-size:10px;color:var(--text3);display:flex;align-items:center;gap:4px;}
+.la-pill-time .la-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.la-pill-time .la-dot-on{background:#22c55e;}
+.la-pill-time .la-dot-off{background:#a3a3a3;}
+.la-pill-time.la-time-online{color:#16a34a;font-weight:600;}
+[data-theme="dark"] .la-pill-time.la-time-online{color:#4ade80;}
 .la-online-ring{box-shadow:0 0 0 2px #22c55e;}
 
 /* Home status row */
@@ -573,7 +578,13 @@ body.chat-open .main-content{overflow:hidden;}
 .ig-chat-header .avatar{width:38px;height:38px;font-size:15px;}
 .ig-chat-name{font-size:15px;color:#000;}
 [data-theme="dark"] .ig-chat-name{color:#fff;}
-.ig-chat-sub{font-size:11px;color:#737373;}
+.ig-chat-sub{font-size:11px;color:#737373;min-height:14px;display:flex;align-items:center;gap:5px;}
+.ig-chat-sub .online-dot-sm{width:8px;height:8px;border-radius:50%;background:#22c55e;flex-shrink:0;}
+.ig-chat-sub.is-online{color:#16a34a;font-weight:600;}
+.ig-chat-sub .offline-dot-sm{width:8px;height:8px;border-radius:50%;background:#a3a3a3;flex-shrink:0;}
+.ig-chat-sub.is-offline{color:#737373;font-weight:500;}
+[data-theme="dark"] .ig-chat-sub.is-offline{color:#a3a3a3;}
+[data-theme="dark"] .ig-chat-sub.is-online{color:#4ade80;}
 .ig-call-btn{width:40px;height:40px;background:none;color:#000;font-size:21px;display:flex;align-items:center;justify-content:center;}
 [data-theme="dark"] .ig-call-btn{color:#fff;}
 .chat-messages{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#fff;padding:14px 14px 10px;scrollbar-width:none;}
@@ -604,6 +615,14 @@ body.chat-open .main-content{overflow:hidden;}
 .chat-input-row input:focus{border:none;outline:none;}
 .chat-attach-btn{width:36px;height:36px;border:none;background:transparent;font-size:19px;display:flex;align-items:center;justify-content:center;color:var(--text);}
 .chat-send-btn{border:none;background:none;color:#0095f6;font-weight:700;font-size:14px;cursor:pointer;padding:8px 10px;flex-shrink:0;}
+/* Typing indicator (broadcast only, nothing stored) */
+.typing-row{display:flex;align-items:flex-end;gap:8px;margin-top:10px;}
+.typing-bubble{background:#efefef;border-radius:22px;border-bottom-left-radius:22px;padding:12px 16px;display:flex;gap:5px;align-items:center;width:fit-content;}
+[data-theme="dark"] .typing-bubble{background:#262626;}
+.typing-ind-dot{width:7px;height:7px;border-radius:50%;background:#8e8e8e;animation:typingBounce 1.2s infinite ease-in-out;}
+.typing-ind-dot:nth-child(2){animation-delay:.15s;}
+.typing-ind-dot:nth-child(3){animation-delay:.3s;}
+@keyframes typingBounce{0%,60%,100%{transform:translateY(0);opacity:.45;}30%{transform:translateY(-4px);opacity:1;}}
 .reply-preview{flex-shrink:0;}
 .reaction-bar{position:fixed;z-index:9996;display:none;gap:2px;background:#fff;border:1px solid #dbdbdb;border-radius:99px;padding:6px 10px;box-shadow:0 8px 30px rgba(0,0,0,.18);}
 [data-theme="dark"] .reaction-bar{background:#262626;border-color:#363636;}
@@ -863,7 +882,7 @@ body.chat-open .chat-container{margin:0;}
             <button class="ig-back-btn" onclick="showPage('home')" aria-label="Back">‹</button>
             <div class="ig-profile" id="ig-profile" onclick="toggleWallpaperMenu(event)" title="Chat options">
               <div class="avatar" id="ig-chat-avatar">?</div>
-              <div><div class="ig-chat-name" id="ig-chat-name">Chat</div><div class="ig-chat-sub">Diary</div></div>
+              <div><div class="ig-chat-name" id="ig-chat-name">Chat</div><div class="ig-chat-sub" id="ig-chat-sub"></div></div>
             </div>
             <button class="ig-call-btn" id="ig-call-btn" onclick="startDiaryCall('voice')" title="Voice call" aria-label="Voice call"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button>
             <button class="ig-call-btn ig-video-btn" id="ig-video-btn" onclick="startDiaryCall('video')" title="Video call" aria-label="Video call"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button>
@@ -914,7 +933,7 @@ body.chat-open .chat-container{margin:0;}
             <div class="chat-input-row">
               <button class="chat-attach-btn" onclick="document.getElementById('chat-photo-input').click()" title="Send photo" aria-label="Send photo"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.35-4.35a2 2 0 0 0-2.83 0L6 18.5"/></svg></button>
               <input type="file" id="chat-photo-input" accept="image/*" style="display:none" onchange="sendPhotoMessage(this)"/>
-              <input type="text" id="chat-input" placeholder="Message..." onkeydown="if(event.key==='Enter')sendMessage()"/>
+              <input type="text" id="chat-input" placeholder="Message..." oninput="onChatTyping(this)" onkeydown="if(event.key==='Enter')sendMessage()"/>
               <button class="chat-send-btn" onclick="sendMessage()">Send</button>
             </div>
           </div>
@@ -976,6 +995,10 @@ body.chat-open .chat-container{margin:0;}
               <div class="pill-tab" onclick="setTheme('light',this)">Light</div>
               <div class="pill-tab" onclick="setTheme('dark',this)">Dark</div>
             </div>
+          </div>
+          <div class="setting-row" id="notif-setting-row" style="display:none;">
+            <div><div class="setting-label">Notifications</div><div class="setting-desc">New message alerts on this device</div></div>
+            <button class="btn btn-ghost btn-sm" id="notif-toggle-btn" onclick="toggleLeafNotifications()">Off</button>
           </div>
           <div class="setting-row">
             <div><div class="setting-label">Export Data</div><div class="setting-desc">Download selected diary data</div></div>
@@ -1198,6 +1221,7 @@ const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 // New logins store the epoch and persist/multi-device normally after that.
 // For a future one-time clear of all logins, just bump this string.
 const SESSION_EPOCH = '2026-12-21-clear-v1';
+const BUILD_VERSION = '2026-12-21-1727';
 // Pure decision, unit-tested: only a session carrying the current epoch
 // may auto-login; missing/mismatched epoch (old login) is cleared.
 function sessionEpochValid(savedUser, epoch) {
@@ -1228,8 +1252,86 @@ let logoutCountdownInterval = null;
 let inactivityCheckInterval = null;
 let lastActivityAt = 0;
 let lastTimerResetAt = 0;
-const INACTIVITY_LIMIT = 60 * 60 * 1000; // 1 hour
+// Idle limit: Leaf 12 hours, Sleep 1 hour.
+function inactivityLimitFor(username) {
+  return username === 'Leaf' ? 12 * 60 * 60 * 1000 : 60 * 60 * 1000;
+}
+function inactivityLimit() {
+  return inactivityLimitFor(currentUser && currentUser.username);
+}
 const WARNING_BEFORE = 60 * 1000; // show warning 60s before logout
+
+// Login persistence: ONLY Leaf stays logged in across reopen (localStorage
+// + last-activity, 12h idle limit). Sleep is sessionStorage-only: closing
+// the app/browser clears it, so Sleep logs in fresh on every reopen.
+const DIARY_USER_KEY = 'diary_user';
+const DIARY_ACTIVITY_KEY = 'diary_last_activity';
+let lastPersistedActivityAt = 0;
+function saveDiarySession(user) {
+  try { sessionStorage.setItem(DIARY_USER_KEY, JSON.stringify(user)); } catch(e) {}
+  if (user && user.username === 'Leaf') {
+    try { localStorage.setItem(DIARY_USER_KEY, JSON.stringify(user)); } catch(e) {}
+  } else {
+    // Sleep never persists: drop any stale local copy too.
+    try { localStorage.removeItem(DIARY_USER_KEY); } catch(e) {}
+    try { localStorage.removeItem(DIARY_ACTIVITY_KEY); } catch(e) {}
+  }
+}
+function clearDiarySession() {
+  try { localStorage.removeItem(DIARY_USER_KEY); } catch(e) {}
+  try { sessionStorage.removeItem(DIARY_USER_KEY); } catch(e) {}
+  try { localStorage.removeItem(DIARY_ACTIVITY_KEY); } catch(e) {}
+  lastPersistedActivityAt = 0;
+}
+function loadDiarySessionRaw() {
+  let raw = null;
+  try { raw = localStorage.getItem(DIARY_USER_KEY); } catch(e) {}
+  if (raw) {
+    let u = null;
+    try { u = JSON.parse(raw); } catch(e) { u = null; }
+    if (u && u.username === 'Leaf') return { raw: raw, source: 'local' };
+    // Non-Leaf local copy (e.g. saved by the previous build): never restore.
+    try { localStorage.removeItem(DIARY_USER_KEY); } catch(e) {}
+    try { localStorage.removeItem(DIARY_ACTIVITY_KEY); } catch(e) {}
+    raw = null;
+  }
+  try { raw = sessionStorage.getItem(DIARY_USER_KEY); } catch(e) {}
+  if (raw) {
+    let u = null;
+    try { u = JSON.parse(raw); } catch(e) { u = null; }
+    // Migrate a pre-update Leaf sessionStorage login into localStorage.
+    if (u && u.username === 'Leaf') {
+      try { localStorage.setItem(DIARY_USER_KEY, raw); } catch(e) {}
+      return { raw: raw, source: 'local' };
+    }
+    return { raw: raw, source: 'session' };
+  }
+  return null;
+}
+function persistLastActivity(ts) {
+  // Only Leaf's idle clock persists across reopen; Sleep's is in-memory.
+  if (!currentUser || currentUser.username !== 'Leaf') return;
+  lastPersistedActivityAt = ts;
+  try { localStorage.setItem(DIARY_ACTIVITY_KEY, String(ts)); } catch(e) {}
+}
+function loadLastActivity() {
+  try {
+    const v = parseInt(localStorage.getItem(DIARY_ACTIVITY_KEY), 10);
+    return (v && v > 0) ? v : 0;
+  } catch(e) { return 0; }
+}
+// Pure decision, unit-tested: restore only a current-epoch session whose
+// idle time is still within the user's limit. Missing last-activity
+// (legacy session) restores and starts the idle clock from now.
+function sessionRestoreDecision(savedUser, epoch, lastActivity, now, source) {
+  // Only Leaf restores from localStorage (reopen). Sleep restores only
+  // within the same session (sessionStorage), never across reopen.
+  if (source === 'local' && (!savedUser || savedUser.username !== 'Leaf')) return 'no-persist';
+  if (!sessionEpochValid(savedUser, epoch)) return 'epoch-clear';
+  const limit = inactivityLimitFor(savedUser.username);
+  if (lastActivity && now - lastActivity >= limit) return 'idle-expired';
+  return 'restore';
+}
 
 // Unsaved notes state
 let noteUnsaved = {}; // { username: bool }
@@ -1241,17 +1343,27 @@ let confirmCallback = null;
 // ===================== INIT =====================
 window.addEventListener('DOMContentLoaded', () => {
   applyTheme(ls('theme') || 'auto');
-  const saved = sessionStorage.getItem('diary_user');
+  const saved = loadDiarySessionRaw();
   if (saved) {
     let savedUser = null;
-    try { savedUser = JSON.parse(saved); } catch(e) { savedUser = null; }
-    if (sessionEpochValid(savedUser, SESSION_EPOCH)) {
+    try { savedUser = JSON.parse(saved.raw); } catch(e) { savedUser = null; }
+    const decision = sessionRestoreDecision(savedUser, SESSION_EPOCH, loadLastActivity(), Date.now(), saved.source);
+    if (decision === 'restore') {
       currentUser = savedUser;
+      saveDiarySession(savedUser); // keep both stores in sync
+      persistLastActivity(Date.now()); // reopening counts as activity
       initApp();
+    } else if (decision === 'no-persist') {
+      clearDiarySession(); // Sleep across reopen: fresh login, no toast
+    } else if (decision === 'idle-expired') {
+      // Idle beyond the limit while the app/browser was closed.
+      const hours = inactivityLimitFor(savedUser.username) / (60 * 60 * 1000);
+      clearDiarySession();
+      toast('Logged out after ' + hours + (hours === 1 ? ' hour' : ' hours') + ' of inactivity', '');
     } else {
       // Old login from before the one-time clear: discard it and stay on
       // the login screen. A fresh login stores the current epoch.
-      sessionStorage.removeItem('diary_user');
+      clearDiarySession();
       toast('Please log in again', '');
     }
   }
@@ -1277,7 +1389,8 @@ async function doLogin() {
     if (data.password !== password) { showErr(errEl, 'Incorrect password.'); return; }
     const safeUser = { id: data.id, username: data.username, password: data.password, last_active: data.last_active, sessionEpoch: SESSION_EPOCH };
     currentUser = safeUser;
-    sessionStorage.setItem('diary_user', JSON.stringify(safeUser));
+    saveDiarySession(safeUser);
+    persistLastActivity(Date.now());
     const { error: updateErr } = await sb.from('users').update({ last_active: new Date().toISOString() }).eq('id', safeUser.id);
     if (updateErr) console.error('last_active update error:', updateErr.message, updateErr.code);
     initApp();
@@ -1315,10 +1428,19 @@ function logout() {
     diaryPeer = null; diaryPeerReady = false;
   }
   clearInactivityTimers(true);
-  sessionStorage.removeItem('diary_user');
+  if (currentUser && currentUser.username === 'Leaf') {
+    try { sb.from('push_tokens').delete().eq('username', 'Leaf').then(() => {}, () => {}); } catch(e) {}
+    pushTokenSaved = null;
+  }
+  clearDiarySession();
   currentUser = null;
+  hideTypingIndicator();
+  stopOnlineStatus();
+  notifSeenIds = new Set(); notifSeeded = false;
+  lastTypingSentAt = 0; lastTypingValue = '';
   realtimeChannels.forEach(c => sb.removeChannel(c));
   realtimeChannels = [];
+  typingChannel = null; typingChannelReady = false;
   noteUnsaved = {};
   noteOriginalContent = {};
   document.getElementById('app').style.display = 'none';
@@ -1347,10 +1469,12 @@ async function initApp() {
   renderUpdates();
   renderChat();
   setupDiaryCall();
+  scheduleLeafPushTokenSave();
   startWallpaperPolling();
   updateLastSync();
   startInactivityTimer();
   setupBeforeUnload();
+  setTimeout(maybeRequestLeafNotificationPermission, 800);
 }
 
 function updateSidebarUser() {
@@ -1370,14 +1494,16 @@ function currentCallState() {
   return (typeof callState !== 'undefined' && callState) ? callState : 'idle';
 }
 function doIdleLogout() {
+  const hours = inactivityLimit() / (60 * 60 * 1000);
   hideLogoutWarning();
   logout(); // same path as manual logout: presence stops, peer destroyed, session cleared
-  toast('Logged out after 1 hour of inactivity', '');
+  toast('Logged out after ' + hours + (hours === 1 ? ' hour' : ' hours') + ' of inactivity', '');
 }
 function checkInactivity() {
   if (!currentUser || !lastActivityAt) return false;
-  if (Date.now() - lastActivityAt < INACTIVITY_LIMIT) return false;
-  if (!idleLogoutDue(Date.now(), lastActivityAt, currentCallState(), INACTIVITY_LIMIT)) {
+  const limit = inactivityLimit();
+  if (Date.now() - lastActivityAt < limit) return false;
+  if (!idleLogoutDue(Date.now(), lastActivityAt, currentCallState(), limit)) {
     hideLogoutWarning(); // in a call: defer, the 30s check retries after it ends
     return false;
   }
@@ -1388,13 +1514,14 @@ function startInactivityTimer() {
   clearInactivityTimers();
   lastActivityAt = Date.now();
   lastTimerResetAt = lastActivityAt;
-  // Warning at 59 minutes
+  const limit = inactivityLimit();
+  // Warning 60s before the user's idle limit
   warningTimer = setTimeout(() => {
     if (currentCallState() === 'idle') showLogoutWarning();
-  }, INACTIVITY_LIMIT - WARNING_BEFORE);
-  // Actual logout at 60 minutes (wall-clock check also runs every 30s and
+  }, limit - WARNING_BEFORE);
+  // Actual logout at the limit (wall-clock check also runs every 30s and
   // on tab return, since timers pause/throttle in background or sleep)
-  inactivityTimer = setTimeout(checkInactivity, INACTIVITY_LIMIT);
+  inactivityTimer = setTimeout(checkInactivity, limit);
   if (!inactivityCheckInterval) {
     inactivityCheckInterval = setInterval(checkInactivity, 30000);
   }
@@ -1431,6 +1558,9 @@ function resetInactivity() {
   if (!currentUser) return;
   const now = Date.now();
   lastActivityAt = now;
+  // Persist at most every 5s so reopening after app close can enforce
+  // the idle limit from the real last-activity time.
+  if (now - lastPersistedActivityAt >= 5000) persistLastActivity(now);
   // Rescheduling timers on every mousemove/scroll tick is churn; the
   // wall-clock check uses lastActivityAt, so reschedule at most every 5s.
   if (now - lastTimerResetAt >= 5000) startInactivityTimer();
@@ -1441,7 +1571,7 @@ function resetInactivity() {
   document.addEventListener(ev, () => { if (currentUser) resetInactivity(); }, { passive: true });
 });
 
-// Returning to the tab: check idle FIRST (a >1h absence logs out, it does
+// Returning to the tab: check idle FIRST (an over-limit absence logs out, it does
 // not count as fresh activity), then count the return as activity.
 function onTabReturn() {
   if (!currentUser) return;
@@ -1449,9 +1579,60 @@ function onTabReturn() {
   resetInactivity();
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') onTabReturn();
+  if (document.visibilityState === 'visible') {
+    onTabReturn();
+    try { startOnlineHeartbeat(); } catch(e) {} // immediate signal + resume 8s heartbeat
+    // Background timers are throttled: refresh presence UI immediately.
+    try { updateOnlineStatusUI(); } catch(e) {}
+    try { renderLastActive(); } catch(e) {}
+    try { saveLeafPushToken(); } catch(e) {} // app resume: refresh token
+  } else {
+    try { stopOnlineHeartbeat(); } catch(e) {} // background tab = not online
+    if (currentUser && lastActivityAt) persistLastActivity(lastActivityAt);
+  }
 });
-window.addEventListener('focus', onTabReturn);
+window.addEventListener('pagehide', () => {
+  if (currentUser && lastActivityAt) persistLastActivity(lastActivityAt);
+});
+window.addEventListener('focus', () => {
+  onTabReturn();
+  try { sendOnlineSignal(); } catch(e) {}
+  try { renderLastActive(); } catch(e) {}
+  try { checkForNewVersion(); } catch(e) {}
+  try { saveLeafPushToken(); } catch(e) {}
+});
+// ---------- Auto-update: both users always on the latest diary ----------
+// Periodically fetch own page (no-store) and compare BUILD_VERSION only.
+// Safe auto-reload when not in a call / typing / editing; else toast.
+let versionCheckAt = 0, versionToastShown = false;
+function parseBuildVersion(text) {
+  const m = String(text || '').match(/BUILD_VERSION\s*=\s*'([^']+)'/);
+  return m ? m[1] : null;
+}
+function isNewerVersion(remote, local) { return !!remote && !!local && remote > local; }
+function safeToAutoReload() {
+  if (typeof callState !== 'undefined' && callState !== 'idle') return false;
+  const ci = document.getElementById('chat-input');
+  if (ci && ci.value && ci.value.trim()) return false;
+  if (typeof noteUnsaved !== 'undefined' && Object.values(noteUnsaved).some(v => v)) return false;
+  const ae = document.activeElement;
+  if (ae && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && ae.value))) return false;
+  return true;
+}
+async function checkForNewVersion() {
+  const now = Date.now();
+  if (now - versionCheckAt < 60000) return;
+  versionCheckAt = now;
+  try {
+    const res = await fetch(location.pathname + '?v=' + now, { cache: 'no-store' });
+    if (!res.ok) return;
+    const remote = parseBuildVersion(await res.text());
+    if (!isNewerVersion(remote, BUILD_VERSION)) return;
+    if (safeToAutoReload()) { location.reload(); return; }
+    if (!versionToastShown) { versionToastShown = true; toast('A new version is available. Refresh to update.', ''); }
+  } catch(e) {}
+}
+setInterval(() => { try { checkForNewVersion(); } catch(e) {} }, 5 * 60 * 1000);
 
 // ===================== UNSAVED CHANGES / BEFORE UNLOAD =====================
 function setupBeforeUnload() {
@@ -1550,6 +1731,7 @@ async function loadChat() {
   const { data, error } = await sb.from('chat_messages').select('*').order('created_at', { ascending: true });
   if (error) { console.error('loadChat:', error.message, error.code); return; }
   allChat = data || [];
+  processChatForNotifications(allChat);
   // renderChat owns the scrolling: it lands on the latest message when the
   // user is at/near the bottom (or the newest message is their own) and
   // otherwise keeps their reading position. showPage('chat') force-scrolls
@@ -1598,6 +1780,100 @@ async function loadRepliesFor(updateId) {
   return allReplies[updateId];
 }
 
+
+// ===================== WEB NOTIFICATIONS (Leaf only) =====================
+// Anonymous 'New message' alerts for Leaf only. Sleep never gets a
+// permission prompt, a setting row, or a notification. No sender name,
+// no message content ever leaves the chat into the notification.
+// Pure decision, unit-tested: notify only Leaf, only for the other
+// person's message, only with permission + setting on, and only when
+// he is not actively looking at the chat.
+function shouldNotifyMessage(o) {
+  if (!o || o.username !== 'Leaf') return false;
+  if (!o.author || o.author === o.username) return false;
+  if (o.permission !== 'granted' || !o.enabled) return false;
+  if (o.alreadySeen) return false;
+  const lookingAtChat = o.chatOpen && o.focused && !o.hidden;
+  return !lookingAtChat;
+}
+let notifSeenIds = new Set();
+let notifSeeded = false;
+function leafNotificationsEnabled() {
+  return ls('diary-notifications-leaf') !== 'off';
+}
+function updateNotifSettingUI() {
+  const row = document.getElementById('notif-setting-row');
+  const btn = document.getElementById('notif-toggle-btn');
+  if (!row || !btn) return;
+  const isLeaf = !!(currentUser && currentUser.username === 'Leaf');
+  row.style.display = isLeaf ? '' : 'none';
+  if (!isLeaf) return;
+  if (!('Notification' in window)) { btn.textContent = 'Not supported'; btn.disabled = true; return; }
+  btn.disabled = false;
+  if (Notification.permission === 'denied') btn.textContent = 'Blocked';
+  else btn.textContent = (leafNotificationsEnabled() && Notification.permission === 'granted') ? 'On' : 'Off';
+}
+async function toggleLeafNotifications() {
+  if (!currentUser || currentUser.username !== 'Leaf') return;
+  try {
+    if (!('Notification' in window)) return;
+    if (leafNotificationsEnabled() && Notification.permission === 'granted') {
+      lsSet('diary-notifications-leaf', 'off');
+    } else {
+      lsSet('diary-notifications-leaf', 'on');
+      if (Notification.permission === 'default') await Notification.requestPermission();
+      else if (Notification.permission === 'denied') toast('Notifications are blocked in browser settings', '');
+    }
+  } catch(e) {}
+  updateNotifSettingUI();
+}
+// Ask once after login (Leaf only); never nag if denied/dismissed.
+// The Settings toggle remains for turning it on later.
+function maybeRequestLeafNotificationPermission() {
+  try {
+    updateNotifSettingUI();
+    if (!currentUser || currentUser.username !== 'Leaf') return;
+    if (!('Notification' in window) || !leafNotificationsEnabled()) return;
+    if (Notification.permission !== 'default') return;
+    if (ls('diary-notifications-asked') === 'yes') return;
+    lsSet('diary-notifications-asked', 'yes');
+    Notification.requestPermission().then(updateNotifSettingUI).catch(() => {});
+  } catch(e) {}
+}
+function maybeNotifyNewMessage(msg) {
+  try {
+    if (!msg || msg.id === undefined || msg.id === null) return;
+    const alreadySeen = notifSeenIds.has(msg.id);
+    notifSeenIds.add(msg.id); // dedupe across realtime + reloads
+    const chatPage = document.getElementById('page-chat');
+    const decision = shouldNotifyMessage({
+      username: currentUser && currentUser.username,
+      author: msg.author,
+      permission: ('Notification' in window) ? Notification.permission : 'unsupported',
+      enabled: leafNotificationsEnabled(),
+      alreadySeen,
+      hidden: document.hidden,
+      chatOpen: !!(chatPage && chatPage.classList.contains('active')),
+      focused: document.hasFocus()
+    });
+    if (!decision) return;
+    const n = new Notification('New message', { body: '', tag: 'diary-new-message', renotify: true });
+    n.onclick = () => { try { window.focus(); showPage('chat'); n.close(); } catch(e) {} };
+  } catch(e) {}
+}
+// First load seeds existing ids (no alerts for old messages); later
+// loads alert only for genuinely new other-person messages.
+function processChatForNotifications(messages) {
+  try {
+    if (!notifSeeded) {
+      (messages || []).forEach(m => { if (m && m.id !== undefined && m.id !== null) notifSeenIds.add(m.id); });
+      notifSeeded = true;
+      return;
+    }
+    (messages || []).forEach(m => maybeNotifyNewMessage(m));
+  } catch(e) {}
+}
+
 // ===================== REALTIME =====================
 function setRealtimeStatus(status) {
   const dot = document.getElementById('status-dot');
@@ -1617,7 +1893,9 @@ function setupRealtime() {
   realtimeChannels.push(updCh);
 
   const chatCh = sb.channel('chat-rt')
-    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, async () => {
+    .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, async (payload) => {
+      hideTypingIndicator();
+      try { maybeNotifyNewMessage(payload && payload.new); } catch(e) {}
       await loadChat();
     })
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_messages' }, async () => {
@@ -1629,6 +1907,29 @@ function setupRealtime() {
     })
     .subscribe();
   realtimeChannels.push(chatCh);
+
+  // Typing indicator: Realtime BROADCAST only — signals fly phone-to-phone,
+  // nothing is written to the database, zero storage. Guarded so a realtime
+  // problem can never break chat.
+  try {
+    if (!typingChannel) {
+      typingChannel = sb.channel('typing-rt', { config: { broadcast: { self: false } } })
+        .on('broadcast', { event: 'typing' }, ({ payload }) => {
+          try { onTypingSignal(payload); } catch(e) {}
+        })
+        .on('broadcast', { event: 'online' }, ({ payload }) => {
+          try { onOnlineSignal(payload); } catch(e) {}
+        })
+        .subscribe((status) => {
+          typingChannelReady = (status === 'SUBSCRIBED');
+          try {
+            if (typingChannelReady) startOnlineHeartbeat(); // immediate on login
+            else stopOnlineHeartbeat();
+          } catch(e) {}
+        });
+      realtimeChannels.push(typingChannel);
+    }
+  } catch (e) { typingChannel = null; typingChannelReady = false; }
 
   const remCh = sb.channel('reminders-rt').on('postgres_changes', { event: '*', schema: 'public', table: 'reminders' }, async () => {
     await loadReminders();
@@ -1983,14 +2284,31 @@ function renderReminders() {
 function renderLastActive() {
   const el = document.getElementById('last-active-list');
   if (!el) return;
+  if (currentUser && typeof ensureLastSeenTick === 'function') ensureLastSeenTick();
   if (!allUsers.length) { el.innerHTML = '<span style="font-size:12px;color:var(--text3)">No users yet</span>'; return; }
   el.innerHTML = allUsers.map(u => {
-    const isOnline = u.last_active && (Date.now() - new Date(u.last_active).getTime()) < 5 * 60 * 1000;
+    // Other user: synced with the 8s heartbeat (Online / Last seen ...).
+    // Own pill (and never-seen fallback): existing last_active behaviour.
+    const presence = (currentUser && u.username !== currentUser.username &&
+      typeof dashboardPresence === 'function') ? dashboardPresence(u.username) : null;
+    const isOther = !!(currentUser && u.username !== currentUser.username);
+    // No heartbeat ever received on this device: still use the same
+    // 'Last seen ...' wording as the synced status, from last_active.
+    const fallbackTs = u.last_active ? new Date(u.last_active).getTime() : 0;
+    const ownOnline = !isOther && !!currentUser &&
+      document.visibilityState === 'visible';
+    const isOnline = presence ? presence.online : ownOnline;
+    const timeText = presence ? presence.text
+      : ownOnline ? 'Online'
+      : (fallbackTs && typeof formatLastSeen === 'function'
+          ? formatLastSeen(Date.now(), fallbackTs)
+          : (u.last_active ? timeAgo(u.last_active) : 'Never'));
+    const dot = `<span class="la-dot ${isOnline ? 'la-dot-on' : 'la-dot-off'}"></span>`;
     return `<div class="la-pill ${isOnline ? 'la-online-ring' : ''}">
       <div class="avatar-sm" id="la-avatar-${u.username}">${u.username[0].toUpperCase()}</div>
       <div>
         <div class="la-pill-name">${esc(u.username)}</div>
-        <div class="la-pill-time">${u.last_active ? timeAgo(u.last_active) : 'Never'}</div>
+        <div class="la-pill-time ${isOnline ? 'la-time-online' : ''}">${dot}<span>${esc(timeText)}</span></div>
       </div>
     </div>`;
   }).join('');
@@ -2234,7 +2552,11 @@ async function renderChat() {
   if (!el) return;
   const query = (document.getElementById('chat-search')?.value || '').toLowerCase();
   const msgs = query ? allChat.filter(m => m.message?.toLowerCase().includes(query) || m.author?.toLowerCase().includes(query)) : allChat;
-  if (!msgs.length) { el.innerHTML = '<div class="empty"><div class="icon">💬</div><p>Start the conversation!</p></div>'; return; }
+  if (!msgs.length) {
+    el.innerHTML = '<div class="empty"><div class="icon">💬</div><p>Start the conversation!</p></div>';
+    if (typingVisible && !query) { el.innerHTML = ''; appendTypingBubble(el); }
+    return;
+  }
   // Capture scroll state BEFORE rebuilding the list, so a re-render (e.g. a
   // realtime arrival) only follows the conversation if the user is already
   // near the bottom — or the newest message is their own. Otherwise their
@@ -2289,6 +2611,7 @@ async function renderChat() {
     el.appendChild(div);
     setAvatarEl(document.getElementById(`chat-avatar-${m.id}`), m.author);
   }
+  if (typingVisible && !query) appendTypingBubble(el);
   // Only auto-scroll if not in search mode: follow the conversation when the
   // user was near the bottom or the newest message is their own; otherwise
   // restore their previous reading position.
@@ -2406,11 +2729,282 @@ function deleteSelectedMessages() {
   });
 }
 
+// ---------- Typing indicator (broadcast only, nothing stored) ----------
+let typingChannel = null, typingChannelReady = false;
+let lastTypingSentAt = 0, lastTypingValue = '';
+let typingVisible = false, typingUser = null, typingHideTimer = null;
+const TYPING_THROTTLE_MS = 2000, TYPING_HIDE_MS = 3000;
+function shouldBroadcastTyping(now, lastSentAt, value, lastValue) {
+  if (!value || !value.trim()) return false;
+  if (value === lastValue) return false;
+  return (now - lastSentAt) >= TYPING_THROTTLE_MS;
+}
+function onChatTyping(input) {
+  try {
+    const value = input ? input.value : '';
+    if (!value.trim()) { lastTypingValue = ''; lastTypingSentAt = 0; return; }
+    const now = Date.now();
+    if (!shouldBroadcastTyping(now, lastTypingSentAt, value, lastTypingValue)) return;
+    if (!typingChannel || !typingChannelReady || !currentUser) return;
+    lastTypingSentAt = now; lastTypingValue = value;
+    Promise.resolve(typingChannel.send({ type: 'broadcast', event: 'typing', payload: { user: currentUser.username, ts: Date.now() } }))
+      .catch(() => {});
+  } catch(e) {}
+}
+function onTypingSignal(payload) {
+  const user = payload && payload.user;
+  if (!user || !currentUser || user === currentUser.username) return;
+  const other = (typeof otherDiaryUser === 'function') ? otherDiaryUser() : null;
+  if (other && user !== other.username) return;
+  showTypingIndicator(user);
+}
+function appendTypingBubble(el) {
+  const old = document.getElementById('typing-row');
+  if (old) old.remove();
+  const row = document.createElement('div');
+  row.className = 'typing-row';
+  row.id = 'typing-row';
+  row.innerHTML = `<div class="avatar" id="typing-avatar" style="width:30px;height:30px;font-size:12px;flex-shrink:0;">${typingUser ? esc(typingUser[0].toUpperCase()) : ''}</div>`
+    + '<div class="typing-bubble" aria-label="Typing"><span class="typing-ind-dot"></span><span class="typing-ind-dot"></span><span class="typing-ind-dot"></span></div>';
+  el.appendChild(row);
+  if (typingUser) setAvatarEl(document.getElementById('typing-avatar'), typingUser);
+}
+function showTypingIndicator(user) {
+  const el = document.getElementById('chat-messages');
+  const wasVisible = typingVisible;
+  typingVisible = true; typingUser = user;
+  clearTimeout(typingHideTimer);
+  typingHideTimer = setTimeout(hideTypingIndicator, TYPING_HIDE_MS);
+  if (!el) return;
+  const nearBottom = (el.scrollHeight - el.scrollTop - el.clientHeight) < 160;
+  appendTypingBubble(el);
+  if (!wasVisible && nearBottom) forceChatScrollToBottom();
+}
+function hideTypingIndicator() {
+  typingVisible = false; typingUser = null;
+  clearTimeout(typingHideTimer); typingHideTimer = null;
+  const row = document.getElementById('typing-row');
+  if (row) row.remove();
+}
+
+// ---------- Online status (broadcast only, nothing stored) ----------
+// 8-second heartbeat while logged in with the tab visible; the other side
+// shows green dot + "Online" while fresh; grey dot + "Offline" after 20s
+// without a signal (10s grace after login so it does not flash wrong).
+let onlineLastSignalAt = 0, onlineHideTimer = null, onlineHeartbeatTimer = null, onlineStatusSince = 0;
+let lastSeenTickTimer = null;
+function lastSeenStorageKey(username) { return 'diary-last-seen-' + username; }
+function storedLastSeenAt(username) {
+  try {
+    const v = parseInt(localStorage.getItem(lastSeenStorageKey(username)), 10);
+    return (v && v > 0 && v <= Date.now()) ? v : 0;
+  } catch(e) { return 0; }
+}
+function formatLastSeen(now, ts) {
+  const diff = now - ts;
+  if (diff < 60000) return 'Last seen just now';
+  if (diff < 3600000) {
+    const m = Math.floor(diff / 60000);
+    return 'Last seen ' + m + (m === 1 ? ' minute ago' : ' minutes ago');
+  }
+  if (diff < 86400000) {
+    const h = Math.floor(diff / 3600000);
+    return 'Last seen ' + h + (h === 1 ? ' hour ago' : ' hours ago');
+  }
+  const d = new Date(ts), y = new Date(now);
+  y.setDate(y.getDate() - 1);
+  if (d.getFullYear() === y.getFullYear() && d.getMonth() === y.getMonth() && d.getDate() === y.getDate())
+    return 'Last seen yesterday';
+  if (diff < 7 * 86400000) {
+    const days = Math.floor(diff / 86400000);
+    return 'Last seen ' + days + (days === 1 ? ' day ago' : ' days ago');
+  }
+  return 'Last seen on ' + d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+}
+// Dashboard (home Active strip) presence for the other user, synced with
+// the heartbeat. Returns null when never seen -> caller keeps old text.
+function dashboardPresence(username) {
+  const now = Date.now();
+  const last = Math.max(onlineLastSignalAt || 0, storedLastSeenAt(username));
+  if (!last) return null;
+  if (isOnlineFresh(now, last)) return { online: true, text: 'Online' };
+  return { online: false, text: formatLastSeen(now, last) };
+}
+const ONLINE_HEARTBEAT_MS = 8000, ONLINE_EXPIRY_MS = 30000, ONLINE_GRACE_MS = 10000;
+function onlineDisplayState(now, lastSignalAt, since, loggedIn) {
+  if (!loggedIn) return 'hidden';
+  if (isOnlineFresh(now, lastSignalAt)) return 'online';
+  if (since && (now - since) >= ONLINE_GRACE_MS) return 'offline';
+  return 'hidden';
+}
+function isOnlineFresh(now, lastSignalAt) {
+  return !!lastSignalAt && (now - lastSignalAt) <= ONLINE_EXPIRY_MS;
+}
+function shouldSendOnline(loggedIn, visible, channelReady) {
+  return !!(loggedIn && visible && channelReady);
+}
+function sendOnlineSignal() {
+  try {
+    if (!shouldSendOnline(!!currentUser, document.visibilityState === 'visible',
+        !!(typingChannel && typingChannelReady))) return false;
+    Promise.resolve(typingChannel.send({ type: 'broadcast', event: 'online', payload: { user: currentUser.username } }))
+      .catch(() => {});
+    return true;
+  } catch(e) { return false; }
+}
+function startOnlineHeartbeat() {
+  stopOnlineHeartbeat();
+  if (!currentUser) return;
+  if (!onlineStatusSince) {
+    onlineStatusSince = Date.now();
+    clearTimeout(onlineHideTimer);
+    onlineHideTimer = setTimeout(updateOnlineStatusUI, ONLINE_GRACE_MS + 50);
+  }
+  sendOnlineSignal(); // immediate
+  onlineHeartbeatTimer = setInterval(sendOnlineSignal, ONLINE_HEARTBEAT_MS);
+  ensureLastSeenTick();
+}
+function ensureLastSeenTick() {
+  if (lastSeenTickTimer || !currentUser) return;
+  // Keep 'Last seen X minutes ago' current while the page stays open,
+  // even if the realtime channel is slow to subscribe.
+  lastSeenTickTimer = setInterval(() => {
+    try { updateOnlineStatusUI(); } catch(e) {}
+    try { renderLastActive(); } catch(e) {}
+  }, 60000);
+}
+function stopOnlineHeartbeat() {
+  clearInterval(onlineHeartbeatTimer); onlineHeartbeatTimer = null;
+}
+function onOnlineSignal(payload) {
+  const user = payload && payload.user;
+  if (!user || !currentUser || user === currentUser.username) return;
+  const other = (typeof otherDiaryUser === 'function') ? otherDiaryUser() : null;
+  if (other && user !== other.username) return;
+  onlineLastSignalAt = Date.now(); // receipt time (clock-safe); any device counts
+  try { localStorage.setItem(lastSeenStorageKey(user), String(onlineLastSignalAt)); } catch(e) {}
+  updateOnlineStatusUI();
+  try { renderLastActive(); } catch(e) {}
+  clearTimeout(onlineHideTimer);
+  onlineHideTimer = setTimeout(updateOnlineStatusUI, ONLINE_EXPIRY_MS + 50);
+}
+function updateOnlineStatusUI() {
+  const el = document.getElementById('ig-chat-sub');
+  if (!el) { try { renderLastActive(); } catch(e) {} return; }
+  const state = onlineDisplayState(Date.now(), onlineLastSignalAt, onlineStatusSince, !!currentUser);
+  el.classList.toggle('is-online', state === 'online');
+  el.classList.toggle('is-offline', state === 'offline');
+  if (state === 'online') {
+    el.innerHTML = '<span class="online-dot-sm"></span><span>Online</span>';
+  } else if (state === 'offline') {
+    el.innerHTML = '<span class="offline-dot-sm"></span><span>Offline</span>';
+  } else {
+    el.innerHTML = ''; // grace period / logged out: show nothing yet
+  }
+  try { renderLastActive(); } catch(e) {} // dashboard stays in sync
+}
+function stopOnlineStatus() {
+  stopOnlineHeartbeat();
+  clearInterval(lastSeenTickTimer); lastSeenTickTimer = null;
+  clearTimeout(onlineHideTimer); onlineHideTimer = null;
+  onlineLastSignalAt = 0;
+  onlineStatusSince = 0;
+  updateOnlineStatusUI();
+}
+
+
+// ---------- Weather app push (Leaf only) ----------
+// Android app (Weather disguise) exposes window.AndroidBridge. On plain web
+// there is no bridge and every function below is a silent no-op.
+let pushTokenSaved = null;
+let pushCallActive = false; // Sleep outgoing-call push sent; needs call_end
+let callSpeakerOn = false; // app only; earpiece is the default every call
+function androidBridge() {
+  try { return window.AndroidBridge || null; } catch(e) { return null; }
+}
+// Pure decisions, unit-tested: token saved only for Leaf in the app;
+// push sent only by Sleep (message/call/call_end), never by Leaf.
+function shouldSavePushToken(username, hasBridge, token) {
+  return username === 'Leaf' && !!hasBridge &&
+    typeof token === 'string' && token.length > 10;
+}
+function shouldSendPush(username, type) {
+  return username === 'Sleep' &&
+    (type === 'message' || type === 'call' || type === 'call_end');
+}
+async function saveLeafPushToken() {
+  try {
+    if (!currentUser) return;
+    const bridge = androidBridge();
+    if (!bridge || typeof bridge.getFcmToken !== 'function') return;
+    let token = null;
+    try { token = bridge.getFcmToken(); } catch(e) {}
+    if (!shouldSavePushToken(currentUser.username, true, token)) return;
+    if (token === pushTokenSaved) return;
+    const { error } = await sb.from('push_tokens').upsert(
+      { username: 'Leaf', fcm_token: token, updated_at: new Date().toISOString() },
+      { onConflict: 'username' });
+    if (!error) pushTokenSaved = token;
+  } catch(e) {}
+}
+function scheduleLeafPushTokenSave() {
+  // FCM token may arrive a few seconds after app start; retry quietly.
+  saveLeafPushToken();
+  [2000, 5000, 10000].forEach(ms => setTimeout(saveLeafPushToken, ms));
+}
+// Fire-and-forget: no message content, no name, never blocks chat/call.
+function sendPushToLeaf(type) {
+  try {
+    if (!currentUser || !shouldSendPush(currentUser.username, type)) return;
+    if (type === 'call') pushCallActive = true;
+    if (type === 'call_end') {
+      if (!pushCallActive) return; // only stop a push we actually sent
+      pushCallActive = false;
+    }
+    const p = sb.functions.invoke('send-push', { body: { type } });
+    if (p && p.catch) p.catch(() => {});
+  } catch(e) {}
+}
+function bridgeCallActive(active) {
+  try {
+    const b = androidBridge();
+    if (b && typeof b.setCallActive === 'function') b.setCallActive(!!active);
+  } catch(e) {}
+  if (active) { callSpeakerOn = false; updateCallSpeakerUI(); } // earpiece default
+}
+function bridgeStopVibration() {
+  try {
+    const b = androidBridge();
+    if (b && typeof b.stopVibration === 'function') b.stopVibration();
+  } catch(e) {}
+}
+function updateCallSpeakerUI() {
+  const btn = document.getElementById('call-speaker-btn');
+  if (!btn) return;
+  btn.innerHTML = callSpeakerOn ? CALL_SVG.sound : CALL_SVG.earpiece;
+  btn.classList.toggle('toggled', callSpeakerOn);
+  btn.setAttribute('aria-label', callSpeakerOn ? 'Switch to earpiece' : 'Switch to speaker');
+  btn.setAttribute('aria-pressed', callSpeakerOn ? 'true' : 'false');
+  const label = document.getElementById('call-speaker-label');
+  if (label) {
+    label.textContent = callSpeakerOn ? 'Speaker' : 'Earpiece';
+    label.classList.toggle('call-label-active', callSpeakerOn);
+  }
+}
+function toggleCallSpeaker() {
+  const bridge = androidBridge();
+  if (!bridge) return; // web: button is hidden, Sound button unchanged
+  callSpeakerOn = !callSpeakerOn;
+  try { if (typeof bridge.setSpeaker === 'function') bridge.setSpeaker(callSpeakerOn); } catch(e) {}
+  updateCallSpeakerUI();
+}
+
 async function sendMessage() {
   const input = document.getElementById('chat-input');
   const message = input.value.trim();
   if (!message) return;
   input.value = '';
+  lastTypingValue = ''; lastTypingSentAt = 0;
   const row = { author: currentUser.username, message, created_at: new Date().toISOString() };
   if (replyingTo) row.reply_to = replyingTo.id;
   let { data, error } = await sb.from('chat_messages').insert(row).select().maybeSingle();
@@ -2424,6 +3018,7 @@ async function sendMessage() {
   cancelReply();
   if (data && !allChat.some(m => m.id === data.id)) { allChat.push(data); }
   renderChat();
+  sendPushToLeaf('message');
   await updateLastActiveDB();
 }
 
@@ -2716,6 +3311,10 @@ function showPage(name) {
   document.getElementById('nav-' + name)?.classList.add('active');
   const mnav = document.getElementById('mnav-' + name);
   if (mnav) mnav.classList.add('active');
+  if (name === 'home') {
+    try { updateOnlineStatusUI(); } catch(e) {} // also re-renders dashboard
+    try { renderLastActive(); } catch(e) {}
+  }
   if (name === 'chat') {
     // The page has just become visible, so scroll measurements are valid now
     // (renderChat ran against a hidden, zero-height list before this). Render
@@ -2724,6 +3323,7 @@ function showPage(name) {
     renderChat();
     forceChatScrollToBottom();
     startWallpaperPolling();
+    try { sendOnlineSignal(); updateOnlineStatusUI(); } catch(e) {}
   }
 }
 
@@ -2732,7 +3332,8 @@ async function updateLastActiveDB() {
   const now = new Date().toISOString();
   await sb.from('users').update({ last_active: now }).eq('id', currentUser.id);
   currentUser.last_active = now;
-  sessionStorage.setItem('diary_user', JSON.stringify(currentUser));
+  if (!currentUser.sessionEpoch) currentUser.sessionEpoch = SESSION_EPOCH;
+  saveDiarySession(currentUser);
 }
 
 // ===================== UTILS =====================
@@ -2803,6 +3404,7 @@ function updateIgChatHeader() {
   if (!nameEl) return;
   nameEl.textContent = other ? other.username : 'Chat';
   if (other) setAvatarEl(document.getElementById('ig-chat-avatar'), other.username);
+  if (typeof updateOnlineStatusUI === 'function') updateOnlineStatusUI();
 }
 function chatDateKey(d) { const x = new Date(d); return x.getFullYear() + '-' + x.getMonth() + '-' + x.getDate(); }
 function chatDateLabel(d) {
@@ -2943,6 +3545,7 @@ async function sendPhotoMessage(input) {
     cancelReply();
     if (data && !allChat.some(m => m.id === data.id)) allChat.push(data);
     renderChat();
+    sendPushToLeaf('message');
     await updateLastActiveDB();
   } catch(e) { console.error(e); toast('Photo could not be sent', 'error'); }
 }
@@ -3283,7 +3886,9 @@ let callType = 'voice'; // voice | video
 let callCameraOn = true; // my camera (video calls only)
 let callRemoteCameraOn = true; // other side camera, via signal + track events
 let callFacingMode = 'user'; // user (front) | environment (back); front every new call
+let callRemoteFacingMode = 'user'; // other side's camera, via facing signal/metadata
 let callFlipBusy = false;
+let callFacingTimer = null; // periodic facing resend during video calls
 async function shaHex(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -3397,6 +4002,10 @@ async function setupDiaryCall() {
   createDiaryPeer(2);
 }
 function wireDataConn(conn) {
+  conn.on('open', () => {
+    if (callType === 'video' && (callState === 'calling' || callState === 'connected'))
+      try { conn.send({ type: 'facing', facing: callFacingMode }); } catch(e) {}
+  });
   conn.on('data', msg => {
     if (!msg || !msg.type) return;
     if (msg.type === 'mute') {
@@ -3409,7 +4018,14 @@ function wireDataConn(conn) {
       document.getElementById('call-remote-muted').style.display = msg.muted ? 'inline-flex' : 'none';
     } else if (msg.type === 'camera') {
       callRemoteCameraOn = !!msg.on;
+      if (msg.facing === 'user' || msg.facing === 'environment') callRemoteFacingMode = msg.facing;
       updateCallVideoUI();
+    } else if (msg.type === 'facing') {
+      // Front camera mirrored, back camera normal (text must read correctly).
+      if (msg.facing === 'user' || msg.facing === 'environment') {
+        callRemoteFacingMode = msg.facing;
+        updateCallVideoUI();
+      }
     } else if (msg.type === 'declined') {
       showCallEndStatus('Call declined');
     } else if (msg.type === 'ended') {
@@ -3420,6 +4036,7 @@ function wireDataConn(conn) {
 function sendCallSignal(type, extra) {
   const payload = Object.assign({ type }, extra || {});
   if (dataConn && dataConn.open) { dataConn.send(payload); return; }
+  if (dataConn && !dataConn.open) { dataConn.on('open', () => { try { dataConn.send(payload); } catch(e) {} }); return; }
   if (diaryPeer && otherPeerId) {
     const conn = diaryPeer.connect(otherPeerId);
     dataConn = conn; wireDataConn(conn);
@@ -3428,6 +4045,20 @@ function sendCallSignal(type, extra) {
 }
 function nextCallFacingMode(mode) { return mode === 'environment' ? 'user' : 'environment'; }
 function callSelfMirrorTransform(mode) { return mode === 'environment' ? 'none' : 'scaleX(-1)'; }
+function callRemoteMirrorTransform(mode) { return mode === 'environment' ? 'none' : 'scaleX(-1)'; }
+function sendCallFacing() { sendCallSignal('facing', { facing: callFacingMode }); }
+function startCallFacingResend() {
+  stopCallFacingResend();
+  // Redundant facing every 3s: if one signal is lost (data channel not yet
+  // open at flip time), receiver corrects mirror within seconds.
+  callFacingTimer = setInterval(() => {
+    if (callType === 'video' && callState === 'connected') sendCallFacing();
+  }, 3000);
+}
+function stopCallFacingResend() {
+  if (callFacingTimer) clearInterval(callFacingTimer);
+  callFacingTimer = null;
+}
 function callVideoConstraints(facing, exact) {
   return {
     facingMode: exact ? { exact: facing } : facing,
@@ -3511,6 +4142,7 @@ const CALL_SVG = {
   video: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg>',
   videoOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/><line x1="3" y1="3" x2="21" y2="21"/></svg>',
   flip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/><path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/><circle cx="12" cy="12" r="3"/><path d="m18 22-3-3 3-3"/><path d="m6 2 3 3-3 3"/></svg>',
+  earpiece: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
   soundOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><line x1="16" y1="9" x2="22" y2="15"/><line x1="22" y1="9" x2="16" y2="15"/></svg>'
 };
 function updateCallMuteUI() {
@@ -3578,6 +4210,7 @@ function updateCallVideoUI() {
     remote.srcObject = callRemoteStream;
     const r = remote.play(); if (r && r.catch) r.catch(() => {});
   }
+  remote.style.transform = callRemoteMirrorTransform(callRemoteFacingMode);
   remote.classList.toggle('show', showRemote);
   overlay.classList.toggle('video-live', showRemote);
   const selfTrack = callStream && callStream.getVideoTracks()
@@ -3628,7 +4261,7 @@ async function toggleCallCamera() {
       return;
     }
   }
-  sendCallSignal('camera', { on: callCameraOn });
+  sendCallSignal('camera', { on: callCameraOn, facing: callFacingMode });
   updateCallVideoUI();
 }
 async function flipCallCamera() {
@@ -3639,6 +4272,7 @@ async function flipCallCamera() {
   const target = nextCallFacingMode(callFacingMode);
   if (!callCameraOn) { // remember the choice; camera-on will use it
     callFacingMode = target;
+    sendCallFacing();
     updateCallVideoUI();
     return;
   }
@@ -3670,7 +4304,7 @@ async function flipCallCamera() {
           if (!callGone()) {
             callCameraOn = false;
             if (sender) { try { await sender.replaceTrack(null); } catch(err) {} }
-            sendCallSignal('camera', { on: false });
+            sendCallSignal('camera', { on: false, facing: callFacingMode });
           }
         }
         if (!callGone()) toast('Camera could not be switched', 'error');
@@ -3685,6 +4319,7 @@ async function flipCallCamera() {
       if (t !== newTrack) { try { t.stop(); } catch(e) {} callStream.removeTrack(t); }
     });
     callFacingMode = target;
+    sendCallFacing(); // receiver un-mirrors back camera / mirrors front
     const self = document.getElementById('call-self-video');
     if (self) self.srcObject = null; // force self-view onto the new track
   } finally {
@@ -3707,6 +4342,8 @@ function setCallButtons(mode) { // ringing | calling | connected | not-here | en
     (mode === 'calling' || mode === 'connected') ? 'block' : 'none';
   document.getElementById('call-sound-wrap').style.display =
     (mode === 'calling' || mode === 'connected') ? 'block' : 'none';
+  document.getElementById('call-speaker-wrap').style.display =
+    (androidBridge() && (mode === 'calling' || mode === 'connected')) ? 'block' : 'none';
   document.getElementById('call-camera-wrap').style.display =
     (callType === 'video' && (mode === 'calling' || mode === 'connected')) ? 'block' : 'none';
   document.getElementById('call-flip-wrap').style.display =
@@ -3715,6 +4352,7 @@ function setCallButtons(mode) { // ringing | calling | connected | not-here | en
   document.getElementById('call-end-label').textContent = mode === 'ringing' ? 'Decline' : 'End';
   updateCallMuteUI();
   updateCallSoundUI();
+  updateCallSpeakerUI();
   updateCallCameraUI();
   updateCallFlipUI();
 }
@@ -3726,6 +4364,7 @@ function setCallStatus(text) {
 function showCallNotHere() {
   if (callState === 'idle' || callState === 'ending') return;
   callState = 'not-here';
+  sendPushToLeaf('call_end');
   stopCallVibrate();
   stopCallTimer();
   stopCallMic();
@@ -3735,8 +4374,11 @@ function showCallNotHere() {
 // Declined / ended / failed: show the result on the call screen briefly,
 // then close. No popup.
 function showCallEndStatus(text) {
+  stopCallFacingResend();
   if (callState === 'idle' || callState === 'ending') return;
   callState = 'ending'; // set before closing so close handlers stay quiet
+  sendPushToLeaf('call_end');
+  bridgeStopVibration();
   stopCallVibrate();
   stopCallTimer();
   try { if (incomingMediaCall) incomingMediaCall.close(); } catch(e) {}
@@ -3753,6 +4395,7 @@ async function startDiaryCall(type) {
   if (callState !== 'idle') return;
   callType = type === 'video' ? 'video' : 'voice';
   callFacingMode = 'user';
+  callRemoteFacingMode = 'user';
   callCameraOn = callType === 'video';
   callRemoteCameraOn = true;
   callState = 'calling';
@@ -3765,6 +4408,8 @@ async function startDiaryCall(type) {
     return;
   }
   if (callState !== 'calling') { stopCallMic(); return; } // ended while mic prompt was open
+  bridgeCallActive(true); // app: earpiece default
+  sendPushToLeaf('call'); // Sleep -> Leaf app vibrates even if diary closed
   if (!diaryPeerReady) {
     setupDiaryCall();
     const deadline = Date.now() + 6000;
@@ -3783,8 +4428,8 @@ async function startDiaryCall(type) {
   }
   otherPeerId = presence.peerId;
   setCallStatus('Waiting to receive\u2026');
-  sendCallSignal('ringing', { callType });
-  mediaCall = diaryPeer.call(otherPeerId, callStream, { metadata: { callType } });
+  sendCallSignal('ringing', { callType, facing: callFacingMode });
+  mediaCall = diaryPeer.call(otherPeerId, callStream, { metadata: { callType, facing: callFacingMode } });
   if (!mediaCall) { showCallEndStatus('Call could not connect'); return; }
   wireMediaCall(mediaCall);
 }
@@ -3794,6 +4439,8 @@ function onIncomingCall(call) {
   if (call.peer) otherPeerId = call.peer;
   callType = (call.metadata && call.metadata.callType === 'video') ? 'video' : 'voice';
   callFacingMode = 'user';
+  callRemoteFacingMode = (call.metadata && call.metadata.facing === 'environment')
+    ? 'environment' : 'user';
   callCameraOn = callType === 'video';
   callRemoteCameraOn = true;
   callState = 'ringing';
@@ -3816,10 +4463,13 @@ async function acceptDiaryCall() {
   }
   if (!incomingMediaCall) { stopCallMic(); return; } // caller hung up during prompt
   stopCallVibrate();
+  bridgeStopVibration();
+  bridgeCallActive(true); // app: earpiece default
   mediaCall = incomingMediaCall;
   incomingMediaCall = null;
   mediaCall.answer(callStream);
   wireMediaCall(mediaCall);
+  if (callType === 'video') sendCallFacing();
   setCallStatus('Connecting\u2026');
   setCallButtons('calling');
 }
@@ -3840,7 +4490,11 @@ function wireMediaCall(call) {
     updateCallVideoUI();
     startCallTimer();
     sendCallSignal('mute', { muted: callMuted });
-    if (callType === 'video') sendCallSignal('camera', { on: callCameraOn });
+    if (callType === 'video') {
+      sendCallSignal('camera', { on: callCameraOn, facing: callFacingMode });
+      sendCallFacing();
+      startCallFacingResend();
+    }
   });
   call.on('close', () => {
     if (callState === 'connected' || callState === 'calling') showCallEndStatus('Call ended');
@@ -3855,6 +4509,8 @@ function toggleCallMute() {
   sendCallSignal('mute', { muted: callMuted });
 }
 function endDiaryCall(notify) {
+  sendPushToLeaf('call_end');
+  bridgeStopVibration();
   if (callState === 'ringing' && notify) sendCallSignal('declined');
   else if (notify && (callState === 'calling' || callState === 'connected')) sendCallSignal('ended');
   resetCallUI('idle');
@@ -3888,6 +4544,10 @@ function stopCallVibrate() {
   if (navigator.vibrate) navigator.vibrate(0);
 }
 function resetCallUI(state) {
+  sendPushToLeaf('call_end');
+  bridgeCallActive(false);
+  callSpeakerOn = false;
+  stopCallFacingResend();
   stopCallVibrate();
   stopCallTimer();
   if (callEndTimer) { clearTimeout(callEndTimer); callEndTimer = null; }
@@ -3899,12 +4559,14 @@ function resetCallUI(state) {
   callAudioOff = false; // next call starts with sound on
   callType = 'voice';
   callFacingMode = 'user';
+  callRemoteFacingMode = 'user';
   callFlipBusy = false;
   callCameraOn = true;
   callRemoteCameraOn = true;
   stopCallMic(); // mic + camera tracks fully stopped
   updateCallMuteUI();
   updateCallSoundUI();
+  updateCallSpeakerUI();
   updateCallCameraUI();
   updateCallFlipUI();
   document.getElementById('call-remote-muted').style.display = 'none';
@@ -3959,6 +4621,7 @@ function closeSidebarDrawer(){ hideSidebar(); }
     <div id="call-camera-wrap" style="display:none"><button class="call-round call-camera" id="call-camera-btn" onclick="toggleCallCamera()" aria-label="Turn camera off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/></svg></button><div class="call-action-label" id="call-camera-label">Camera</div></div>
     <div id="call-flip-wrap" style="display:none"><button class="call-round call-flip" id="call-flip-btn" onclick="flipCallCamera()" aria-label="Switch to back camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 19H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/><path d="M13 5h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-5"/><circle cx="12" cy="12" r="3"/><path d="m18 22-3-3 3-3"/><path d="m6 2 3 3-3 3"/></svg></button><div class="call-action-label">Flip</div></div>
     <div id="call-sound-wrap" style="display:none"><button class="call-round call-sound" id="call-sound-btn" onclick="toggleCallSound()" aria-label="Turn sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.5 9.5 0 0 1 0 13"/></svg></button><div class="call-action-label" id="call-sound-label">Sound</div></div>
+    <div id="call-speaker-wrap" style="display:none"><button class="call-round call-speaker" id="call-speaker-btn" onclick="toggleCallSpeaker()" aria-label="Switch to speaker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><div class="call-action-label" id="call-speaker-label">Earpiece</div></div>
     <div id="call-min-wrap" style="display:none"><button class="call-round call-min" onclick="minimizeCall()" aria-label="Minimize"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="call-action-label">Minimize</div></div>
     <div id="call-accept-wrap" style="display:none"><button class="call-round call-accept" onclick="acceptDiaryCall()" aria-label="Accept"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><div class="call-action-label">Accept</div></div>
     <div><button class="call-round call-end" onclick="endDiaryCall(true)" aria-label="End call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></button><div class="call-action-label" id="call-end-label">End</div></div>
